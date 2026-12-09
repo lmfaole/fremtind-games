@@ -1,9 +1,26 @@
+import { BRANDS, type Brand } from "@fremtind/jokul/utilities";
+
+// Jøkul har ingen visningsnavn. Merkevarer Jøkul legger til senere vises med verdien som navn.
+const labels: Partial<Record<Brand, string>> = {
+    fremtind: "Fremtind",
+    sparebank1: "SpareBank 1",
+    dnb: "DNB",
+    eika: "Eika",
+};
+
+const label = (brand: Brand) => labels[brand] ?? brand.charAt(0).toUpperCase() + brand.slice(1);
+
+/**
+ * Alle merkevarer i Jøkul, med Fremtind først. Fremtind er standard og har tom verdi, så den ikke
+ * setter `data-brand` og eldre lagrede valg (tom streng) fortsatt gjelder.
+ */
 export const brands = [
-    { value: "", label: "Fremtind" },
-    { value: "sparebank1", label: "SpareBank 1" },
-    { value: "dnb", label: "DNB" },
-    { value: "eika", label: "Eika" },
-] as const;
+    { value: "", label: label("fremtind") },
+    ...BRANDS.filter((brand) => brand !== "fremtind").map((brand) => ({
+        value: brand,
+        label: label(brand),
+    })),
+];
 
 export const BRAND_KEY = "fremtind-games:brand";
 

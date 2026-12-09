@@ -43,7 +43,7 @@ fremtind.games: statiske quizer (Next.js 16, `output: "export"`, React 19, Jøku
 | `src/ui/Page.tsx`                                                         | Ramme for undersider uten banner: samme venstrekant som headeren, `narrow` eller `wide`                                           |
 | `src/ui/BackLink.tsx`                                                     | Tilbakelenke (`NavLink back`) øverst på sider                                                                                     |
 | `src/contacts/ContactPickButton.tsx`                                      | «Hent fra kontakter», vises bare der Contact Picker finnes                                                                        |
-| `src/brand.ts`                                                            | Merkevarevalg i `localStorage`                                                                                                    |
+| `src/brand.ts`                                                            | Merkevarer fra Jøkuls `BRANDS` og valget i `localStorage`                                                                         |
 | `app/page.tsx`                                                            | Forside: `Hero` (bannerbilde), «Quizer» som `Card` og «Verktøy» som `Card` i samme rutenett                                       |
 | `app/qr/page.tsx`                                                         | QR-generator: lenke, quiz, Wi-Fi eller kontakt til PNG/SVG med Jøkul-logo i midten og tekstfargen fra temaet, lages i nettleseren |
 | `app/quizer/[slug]/`                                                      | Layout med `generateStaticParams`, quizens forside, `lag`, `medlemmer`, `resultat`                                                |
