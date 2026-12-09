@@ -10,8 +10,29 @@
     width: 100%;
     height: 8rem;
     object-fit: cover;
-    box-sizing: content-box;
-    padding-top: env(safe-area-inset-top);
+}
+
+// Safe-area-paddingen holder headeren unna statuslinjen i installert app.
+.header {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--jkl-spacing-l);
+    width: 100%;
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: calc(var(--jkl-spacing-l) + env(safe-area-inset-top)) var(--jkl-spacing-l) 0;
+}
+
+.logo {
+    display: inline-flex;
+
+    // SVG-en har bare viewBox, så uten høyde faller den sammen.
+    svg {
+        height: 2rem;
+        width: auto;
+    }
 }
 
 .text {

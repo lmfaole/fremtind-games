@@ -12,15 +12,7 @@ interface LinkAction {
  * Som Jøkuls `ButtonGroup`, men med lenker (`Button as="a"`). `ButtonGroup` er typet bare for
  * `button`, og navigasjon skal være ekte lenker, ikke `onClick` med `router.push`.
  */
-export const LinkButtonGroup = ({
-    main,
-    secondary,
-    className,
-}: {
-    main: LinkAction;
-    secondary?: LinkAction;
-    className?: string;
-}) => (
+export const LinkButtonGroup = ({ main, className }: { main: LinkAction; className?: string }) => (
     <Flex
         className={className ? `jkl-button-group ${className}` : "jkl-button-group"}
         direction="column"
@@ -30,10 +22,5 @@ export const LinkButtonGroup = ({
         <Button as="a" href={main.href} variant="primary">
             {main.label}
         </Button>
-        {secondary && (
-            <Button as="a" href={secondary.href} variant="ghost">
-                {secondary.label}
-            </Button>
-        )}
     </Flex>
 );

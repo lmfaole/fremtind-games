@@ -37,7 +37,7 @@ const QuizHome = () => {
     const canStart =
         state !== undefined && !completed && (state.status === "open" || state.started);
 
-    // Uten tilstand (før hydrering) eller når quizen ikke kan startes, er «Alle quizer» eneste valg.
+    // Uten tilstand (før hydrering) eller når quizen ikke kan startes, vises ingen handlingsknapp.
     const primary =
         state === undefined
             ? undefined
@@ -52,7 +52,11 @@ const QuizHome = () => {
 
     return (
         <main className={styles.page} data-theme="dark">
-            <Hero title={quiz.title} image={quiz.heroImage}>
+            <Hero
+                title={quiz.title}
+                image={quiz.heroImage}
+                back={{ href: "/", label: "Alle quizer" }}
+            >
                 <Text size="l">{quiz.description}</Text>
                 <Text size="s" subdued>
                     {quiz.questions.length} spørsmål
@@ -71,10 +75,7 @@ const QuizHome = () => {
                 {state && !completed && !canStart && state.status === "closed" && quiz.closes && (
                     <Text>Stengte {formatQuizTime(quiz.closes)}.</Text>
                 )}
-                <LinkButtonGroup
-                    main={primary ?? { href: "/", label: "Alle quizer" }}
-                    secondary={primary ? { href: "/", label: "Alle quizer" } : undefined}
-                />
+                {primary && <LinkButtonGroup main={primary} />}
             </Hero>
         </main>
     );

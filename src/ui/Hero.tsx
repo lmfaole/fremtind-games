@@ -3,25 +3,40 @@
 "use client";
 import { Flex } from "@fremtind/jokul/flex";
 import { Image } from "@fremtind/jokul/image";
+import { Logo } from "@fremtind/jokul/logo";
+import { NavLink } from "@fremtind/jokul/nav-link";
 import { Title } from "@fremtind/jokul/typography";
 import type { ReactNode } from "react";
 import styles from "./Hero.module.scss";
 
 /**
- * Banner med bilde kant til kant øverst, og tittel og tekst under. Bruker temaet til forelderen.
+ * Header med logo (og eventuell tilbake-lenke), banner med bilde kant til kant og tittel og tekst
+ * under. Bruker temaet til forelderen.
  */
 export const Hero = ({
     title,
     image,
     imageAlt = "",
+    back,
     children,
 }: {
     title: string;
     image: string;
     imageAlt?: string;
+    back?: { href: string; label: string };
     children?: ReactNode;
 }) => (
     <section className={styles.hero}>
+        <header className={styles.header}>
+            <a href="/" aria-label="Fremtind games, til forsiden" className={styles.logo}>
+                <Logo />
+            </a>
+            {back && (
+                <NavLink as="a" href={back.href} back>
+                    {back.label}
+                </NavLink>
+            )}
+        </header>
         <Image src={image} alt={imageAlt} className={styles.image} />
         <Flex direction="column" gap="m" className={styles.text}>
             <Title as="h1" size="xl">
