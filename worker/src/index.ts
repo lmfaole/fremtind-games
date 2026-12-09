@@ -1,7 +1,6 @@
 import { corsHeaders, json } from "./http.ts";
-import { handlePush, type PushEnv } from "./push.ts";
 
-export interface Env extends PushEnv {
+export interface Env {
     DB: D1Database;
 }
 
@@ -154,14 +153,8 @@ async function getStats(request: Request, env: Env, cache: CacheLike | undefined
     });
 }
 
-export async function handle(
-    request: Request,
-    env: Env,
-    cache?: CacheLike,
-    fetchFn: typeof fetch = fetch,
-): Promise<Response> {
+export async function handle(request: Request, env: Env, cache?: CacheLike): Promise<Response> {
     const path = new URL(request.url).pathname.replace(/\/+$/, "") || "/";
-    if (path.startsWith("/push/")) return handlePush(request, env, path, fetchFn);
     const isStats = path === "/statistikk" || path.startsWith("/statistikk/");
     if (path !== "/svar" && !isStats) {
         return json(request, { error: "Ikke funnet" }, 404);

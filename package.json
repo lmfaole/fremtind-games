@@ -10,7 +10,6 @@
         "dev": "next dev",
         "prebuild": "pnpm copy-fonts",
         "build": "next build",
-        "postbuild": "node scripts/build-sw.mjs",
         "start": "next start",
         "typecheck": "tsc --noEmit",
         "format": "prettier --write .",

@@ -1,9 +1,7 @@
 @use "@fremtind/jokul/styles/base.scss";
 @use "@fremtind/jokul/styles/components.scss";
 
-// Sidene fyller viewporten med `min-height: 100%` mot en html/body på 100 % høyde, ikke med
-// svh/dvh/vh. I en installert app (standalone) regnes disse enhetene av og til med systemfeltene,
-// og sidene blir da scrollbare med en stripe av kroppens bakgrunn nederst.
+// Sidene fyller viewporten med `min-height: 100%` mot en html/body på 100 % høyde.
 html,
 body {
     height: 100%;

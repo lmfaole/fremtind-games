@@ -90,21 +90,11 @@ Siden er satt sammen for hånd. Jøkul har ingen forside-, hero- eller bannermal
 
 Jøkul lar inputfelt krympe til innholdet sitt. Her skal de alltid fylle bredden, så `app/globals.scss` setter `width: 100%` på `.jkl-text-input-wrapper`, `.jkl-text-area-wrapper` og `.jkl-number-input__wrapper`. Regelen ligger utenfor Jøkuls cascade layers og vinner derfor uavhengig av spesifisitet. `NumberInput` trenger en egen selektor fordi `.jkl-number-input` setter `align-items: flex-start`, som ellers krymper feltet uansett bredde. Selve bredden styres av `.form` i `src/quiz/QuestionPage.module.scss`.
 
-## PWA og offline
+## Ikke en PWA
 
-Nettstedet er en installerbar PWA som fungerer uten nett. Alt er håndskrevet, uten ekstra avhengigheter.
+Nettstedet var tidligere en installerbar PWA med service worker og push-varsler. Det er fjernet. `public/sw.js` er en avviklingsworker: nettlesere som har den gamle workeren, henter den ved neste oppdateringssjekk, og den tømmer `fg-*`-cachene, avregistrerer seg og laster åpne faner på nytt. Den kan slettes når de fleste har vært innom igjen. Ikke registrer en ny service worker uten å endre den.
 
-- **Manifest:** `app/manifest.ts` (`force-static`, blir `/manifest.webmanifest`). Standalone, norsk, `theme_color`/`background_color` = Jøkuls mørke sidefarge `#0E0D0C`. Ikoner (192, 512, maskable, apple-touch) ligger i `public/icons` og lages med `python3 scripts/generate-icons.py` (Pillow, kjøres manuelt, PNG-ene er sjekket inn).
-- **Service worker:** `scripts/sw.template.js` er malen. `postbuild` (`scripts/build-sw.mjs`) skriver `out/sw.js` med liste over alt i `out/` (sider som `/quiz/1/`, `index.txt` med RSC-data, `_next/static`, bilder, ikoner og de fontene stilarkene bruker) og en versjon som er en hash av innholdet. Den ligger på rota, scope `/`. Andre merkevarers fonter caches første gang de brukes (`fg-runtime`).
-- **Strategi:** forhåndslastet cache `fg-precache-<versjon>` (gamle slettes ved aktivering). Hasha filer og ikoner: cache først. Sider og `.txt`: nettverk først (3 s timeout) med cache som reserve, slik at nye spørsmål ikke blir stale, og responsen lagres bevisst ikke (ny HTML peker på nye JS-filer). Cachen er bare en reserve: etter 3 s brukes den hvis siden finnes der, ellers ventes det på nettverket, og serverfeil sendes videre som de er. Frakoblet uten cachet side får brukeren forsiden, aldri `404.html` (en side som mangler i cachen, f.eks. en ny quiz etter at service workeren ble installert, finnes jo på serveren). Andre opphav enn nettstedet selv (statistikk-API, PostHog) rører service workeren aldri: ingen `respondWith`, ingen cache.
-- **Oppdatering:** ny worker venter (ingen `skipWaiting` ved install). `src/pwa/PwaInit.tsx` viser «Ny versjon tilgjengelig» med «Last på nytt», som sender `SKIP_WAITING`; ved `controllerchange` lastes siden på nytt. Oppdateringssjekk ved lasting og hver time.
-- **Registrering:** bare når `NODE_ENV === "production"`. `pnpm dev` har ingen service worker.
-- **Push-handlere:** `push` viser et varsel fra JSON `{title, body, url}`, og `notificationclick` fokuserer eller åpner `url` (bare samme opphav). Det finnes ingen abonnementskode i klienten ennå.
-- **Installasjon:** `src/pwa/InstallPrompt.tsx` på forsiden bruker `beforeinstallprompt`, og viser en iOS-instruks («Legg til på Hjem-skjerm») i Safari.
-- **Hendelser** (via `track()`, ingenting lagres på enheten): `pwa_installed` (`appinstalled`), `pwa_launched` (én gang per sidelasting når `display-mode: standalone`), `sw_update_applied`.
-- **Push (klient):** `src/pwa/push.ts` og `PushPrompt.tsx` (forsiden) ber om tillatelse etter et brukertrykk, abonnerer med `NEXT_PUBLIC_VAPID_PUBLIC_KEY` og sender abonnementet til `/push/subscribe` (se [Push-backend](#push-backend-web-push)). Knappen skjules uten VAPID-nøkkel eller `NEXT_PUBLIC_API_URL`. På iOS vises først en «legg til på Hjem-skjermen»-instruks, siden push der bare virker for installert app. Abonnementstilstand leses fra `pushManager`, ikke fra egen lagring. Hendelser: `push_prompt_shown`, `push_granted`, `push_denied`, `push_subscribe_failed`, `push_unsubscribed`. Mottak håndteres av `push`/`notificationclick` i service workeren.
-- **Offline-oppførsel:** quiz, resultat og svar (`sessionStorage`/`localStorage`) virker uten nett. `sendAnswer` og `fetchStats` gjør ingenting når `navigator.onLine` er false og svelger feil ellers. Svar gitt offline sendes ikke senere (køing ville krevd lagring til analyse), og statistikk vises ikke på resultatsiden uten nett.
-- **Fallgruve:** nettleseren ber om `%5Bstep%5D`, ikke `[step]`, så `build-sw.mjs` URL-koder stiene. Cachen matcher på eksakt URL.
+`sendAnswer` og `fetchStats` gjør ingenting når `navigator.onLine` er false. Svar gitt uten nett sendes ikke senere, siden køing ville krevd lagring til analyse. Favicon og apple-touch-icon ligger i `public/icons` og lages med `python3 scripts/generate-icons.py`.
 
 ## PostHog (atferdsanalyse og A/B-testing)
 
@@ -136,12 +126,6 @@ Følger for utviklere:
 Når resultatsiden åpnes med et svar (også tomt, fra «Hopp over») på alle spørsmål, lagres svarene i `localStorage` (`fremtind-games:<slug>:fullfort`) og `quiz_finished` sendes. Deretter sender `useCompletedRedirect` (`src/quiz/useCompletedRedirect.ts`) og `QuizGate` alle quizsider (`lag`, `medlemmer`, `N`) til `/quizer/<slug>/resultat/`, resultatsiden leser det lagrede resultatet, og forsiden viser poengene og lenker til resultatet. Det finnes ingen «Prøv igjen». Låsen gjelder per quiz.
 
 Begrensninger: dette er ren klientside-håndheving uten innlogging, så det kan omgås med en annen nettleser, privat modus eller tømt lagring. Det er heller ikke nødvendig funksjonalitet i samtykke-forstand (§ 3-15), selv om det ikke brukes til analyse; få dette vurdert hvis dere er usikre.
-
-## Push-backend (Web Push)
-
-Workeren (`worker/src/push.ts`, `webpush.ts`) har et lite Web Push-API: `POST /push/subscribe`, `/push/unsubscribe` og `/push/send`. VAPID (RFC 8292) og aes128gcm-kryptering (RFC 8291) er gjort med WebCrypto, uten avhengigheter. `/push/send` krever `Authorization: Bearer <PUSH_ADMIN_TOKEN>` og sender i bolker (standard 40 per kall) for å holde seg under grensen for subrequests. Abonnement som svarer 404/410 slettes. Uten `VAPID_*`-secrets og `PUSH_ADMIN_TOKEN` svarer `/push/*` med 503, og resten av Workeren virker som før. Detaljer: [worker/README.md](../worker/README.md).
-
-Personvern: tabellen `push_subscriptions` har bare `endpoint`, nøklene og opprettet-tidspunkt. Abonnementet er en enhets-id hos push-tjenesten (nettleserleverandøren), ikke koblet til lagnavn, medlemmer, svar, `sessionId` eller IP, og Workeren logger ingen av dem. Brukeren kan melde seg av når som helst (`/push/unsubscribe`).
 
 ## Åpningstid
 

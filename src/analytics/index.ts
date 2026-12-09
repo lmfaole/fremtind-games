@@ -16,7 +16,7 @@ export type Stats = Record<string, QuestionStats>;
 
 const TIMEOUT_MS = 4000;
 
-// Frakoblet (f.eks. som installert app): ikke prøv, så ingenting feiler eller støyer i konsollen.
+// Frakoblet: ikke prøv, så ingenting feiler eller støyer i konsollen.
 // Svar sendt uten nett går tapt. Det er bevisst, siden køing ville krevd lagring til analyse.
 const offline = () => typeof navigator !== "undefined" && navigator.onLine === false;
 

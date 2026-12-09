@@ -8,8 +8,6 @@ import { Select } from "@fremtind/jokul/select";
 import { Text, Title } from "@fremtind/jokul/typography";
 import { useEffect, useState } from "react";
 import { brands, readBrand, setBrand } from "@/brand";
-import { InstallPrompt } from "@/pwa/InstallPrompt";
-import { PushPrompt } from "@/pwa/PushPrompt";
 import { formatPoints } from "@/quiz/answers";
 import { readScore } from "@/quiz/score";
 import { formatQuizTime, type QuizStatus, quizStatus } from "@/quiz/status";
@@ -137,8 +135,6 @@ const Home = () => {
                             setBrand(event.target.value);
                         }}
                     />
-                    <InstallPrompt />
-                    <PushPrompt />
                     <Text size="s" subdued>
                         <a href="/personvern/" className={styles.link}>
                             Personvern

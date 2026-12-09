@@ -1,4 +1,4 @@
-"""Genererer PWA-ikonene i public/icons. Kjøres manuelt (python3 + Pillow); PNG-ene er sjekket inn.
+"""Genererer favicon og apple-touch-icon i public/icons. Kjøres manuelt (python3 + Pillow); PNG-ene er sjekket inn.
 
 Bruk: python3 scripts/generate-icons.py
 """
@@ -15,7 +15,7 @@ OUT = Path(__file__).resolve().parent.parent / "public" / "icons"
 
 
 def icon(size: int, scale: float) -> Image.Image:
-    """scale = andel av flaten teksten får. Maskable-ikoner trenger trygg sone (~0.6)."""
+    """scale = andel av flaten teksten får."""
     img = Image.new("RGB", (size, size), BG)
     draw = ImageDraw.Draw(img)
     font = ImageFont.truetype(FONT, int(size * scale))
@@ -33,6 +33,4 @@ def icon(size: int, scale: float) -> Image.Image:
 
 OUT.mkdir(parents=True, exist_ok=True)
 icon(192, 0.46).save(OUT / "icon-192.png", optimize=True)
-icon(512, 0.46).save(OUT / "icon-512.png", optimize=True)
-icon(512, 0.34).save(OUT / "maskable-512.png", optimize=True)
 icon(180, 0.40).save(OUT / "apple-touch-icon.png", optimize=True)

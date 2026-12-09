@@ -23,10 +23,6 @@ pnpm install
 pnpm dev
 ```
 
-## PWA og offline
-
-Nettstedet kan installeres som app og fungerer uten nett (alle sider forhåndslastes). Service workeren `sw.js` genereres av `postbuild` (`scripts/build-sw.mjs`, fra `scripts/sw.template.js`) og registreres bare i produksjonsbygg. `pnpm dev` har ingen service worker. For å teste offline: `pnpm build`, server `out/` (f.eks. `npx serve out`) og slå av nettet i DevTools. Manifest: `app/manifest.ts`, ikoner: `public/icons` (generert med `scripts/generate-icons.py`). Varsler (Web Push) slås på med knappen på forsiden og krever `NEXT_PUBLIC_VAPID_PUBLIC_KEY` ved bygg samt Workeren med VAPID-secrets (se [worker/README.md](worker/README.md)). Se [docs/arkitektur.md](docs/arkitektur.md#pwa-og-offline).
-
 ## Flere quizer og åpningstid
 
 Hver quiz er en fil i `src/quizzes/` og har egen URL under `/quizer/<slug>/`. En quiz kan ha `opens` og `closes`, og kan da bare startes i det tidsrommet. Dette håndheves i nettleseren og kan omgås ved å endre enhetens klokke. Se [CONTRIBUTING.md](CONTRIBUTING.md#legge-til-en-ny-quiz) og [docs/arkitektur.md](docs/arkitektur.md#åpningstid).

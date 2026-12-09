@@ -12,7 +12,6 @@
     object-fit: cover;
 }
 
-// Safe-area-paddingen holder headeren unna statuslinjen i installert app.
 .header {
     box-sizing: border-box;
     display: flex;
@@ -22,7 +21,7 @@
     width: 100%;
     max-width: 64rem;
     margin: 0 auto;
-    padding: calc(var(--jkl-spacing-l) + env(safe-area-inset-top)) var(--jkl-spacing-l) 0;
+    padding: var(--jkl-spacing-l) var(--jkl-spacing-l) 0;
 }
 
 .back {
