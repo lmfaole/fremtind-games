@@ -1,6 +1,12 @@
 // Tester for QR-innholdet (Wi-Fi og kontaktkort). Kjøres med `pnpm test`.
 import assert from "node:assert/strict";
-import { quizUrl, vcardPayload, wifiPayload, withTracking } from "../src/qr/payload.ts";
+import {
+    quizUrl,
+    vcardPayload,
+    vcardsPayload,
+    wifiPayload,
+    withTracking,
+} from "../src/qr/payload.ts";
 
 assert.equal(quizUrl("norge-sverige-1"), "https://fremtind.games/quizer/norge-sverige-1/");
 
@@ -38,5 +44,10 @@ assert.equal(
     ].join("\r\n"),
 );
 assert.match(vcardPayload({ name: "Fremtind", organization: "A, B; C" }), /ORG:A\\, B\\; C/);
+
+assert.equal(
+    vcardsPayload([{ name: "Kari" }, { name: "Ola" }]),
+    `${vcardPayload({ name: "Kari" })}\r\n${vcardPayload({ name: "Ola" })}`,
+);
 
 console.log("QR-innhold: OK");

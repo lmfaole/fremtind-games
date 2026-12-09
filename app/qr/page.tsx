@@ -2,10 +2,12 @@
 // rendres i en Server Component.
 "use client";
 import { Button } from "@fremtind/jokul/button";
+import { Chip } from "@fremtind/jokul/chip";
 import { FileInput } from "@fremtind/jokul/file-input";
 import { Flex } from "@fremtind/jokul/flex";
 import { ChevronDownIcon } from "@fremtind/jokul/icon";
 import { Image } from "@fremtind/jokul/image";
+import { List, ListItem } from "@fremtind/jokul/list";
 import { Logo } from "@fremtind/jokul/logo";
 import { Menu, MenuItem } from "@fremtind/jokul/menu";
 import { ErrorMessage, SuccessMessage } from "@fremtind/jokul/message";
@@ -20,7 +22,7 @@ import { makeSvg, svgToPng } from "@/qr/make";
 import {
     quizUrl,
     SITE_URL,
-    vcardPayload,
+    vcardsPayload,
     type WifiSecurity,
     wifiPayload,
     withTracking,
@@ -67,7 +69,8 @@ const QrPage = () => {
     const [email, setEmail] = useState("");
     const [organization, setOrganization] = useState("");
     const [color, setColor] = useState<string>();
-    const [imported, setImported] = useState<"ok" | "tom">();
+    const [contacts, setContacts] = useState<Contact[]>([]);
+    const [imported, setImported] = useState<number>();
 
     // Forhåndsutfylling fra URL-en, så en lenke kan dele et ferdig utfylt skjema. Leses etter
     // hydrering, siden siden er statisk. Wi-Fi-passord tas aldri fra URL-en, der det havner i loggene.
@@ -91,24 +94,24 @@ const QrPage = () => {
         set("organisasjon", setOrganization);
     }, []);
 
-    const fill = (contact: Contact | undefined) => {
-        setImported(contact ? "ok" : "tom");
-        if (!contact) return;
-        setName(contact.name);
-        setPhone(contact.phone);
-        setEmail(contact.email);
-        setOrganization(contact.organization);
+    const add = (found: Contact[]) => {
+        setImported(found.length);
+        setContacts((current) => [...current, ...found]);
     };
 
     const fromContacts = async () => {
-        const [contact] = await pickContacts(false);
-        if (contact) fill(contact);
+        const picked = await pickContacts(true);
+        // Avbrutt valg er ikke en feil, så da vises ingen melding.
+        if (picked.length) add(picked);
     };
 
     const fromFile = async (files: { file: File }[]) => {
-        const file = files[0]?.file;
-        if (file) fill(parseVcards(await file.text())[0]);
+        const texts = await Promise.all(files.map(({ file }) => file.text()));
+        add(texts.flatMap(parseVcards));
     };
+
+    const manual = { name, phone, email, organization };
+    const allContacts = name.trim() ? [...contacts, manual] : contacts;
 
     // SVG-en bygges som streng, så Jøkuls Logo rendres skjult og innholdet leses ut av DOM-en.
     const logoRef = useRef<HTMLDivElement>(null);
@@ -128,7 +131,7 @@ const QrPage = () => {
         lenke: withTracking(text.trim()),
         quiz: withTracking(quizUrl(quiz), quiz),
         wifi: ssid.trim() ? wifiPayload(ssid.trim(), password, security) : "",
-        kontakt: name.trim() ? vcardPayload({ name, phone, email, organization }) : "",
+        kontakt: allContacts.length ? vcardsPayload(allContacts) : "",
     }[type];
     const svg = useMemo(
         () => (value && logo && color ? makeSvg(value, color, logo) : null),
@@ -173,7 +176,13 @@ const QrPage = () => {
             </Menu>
         </>
     ) : (
-        <Text subdued>{value ? "Teksten er for lang til en QR-kode." : "Skriv noe først."}</Text>
+        <Text subdued>
+            {!value
+                ? "Skriv noe først."
+                : type === "kontakt" && allContacts.length > 1
+                  ? "For mange kontakter til én QR-kode. Fjern noen."
+                  : "Teksten er for lang til en QR-kode."}
+        </Text>
     );
 
     return (
@@ -246,23 +255,54 @@ const QrPage = () => {
                         <ContactPickButton onPick={fromContacts} />
                         <FileInput
                             legend="Kontaktkort"
-                            description="Last opp en .vcf-fil, for eksempel delt fra Kontakter-appen. Filen leses bare i nettleseren."
+                            description="Last opp .vcf-filer, for eksempel delt fra Kontakter-appen. Alle kontaktene i filene kommer med. Filene leses bare i nettleseren."
                             accept=".vcf,text/vcard,text/x-vcard"
-                            multiple={false}
+                            multiple
                             variant="small"
                             value={[]}
                             onChange={(_, files) => fromFile(files)}
                         />
-                        {imported === "ok" && (
-                            <SuccessMessage>
-                                Feltene er fylt ut. Sjekk at alt stemmer.
-                            </SuccessMessage>
-                        )}
-                        {imported === "tom" && (
+                        {imported === 0 && (
                             <ErrorMessage>
                                 Fant ingen kontakt i filen. Velg en .vcf-fil med navn, telefon eller
                                 e-post.
                             </ErrorMessage>
+                        )}
+                        {!!imported && (
+                            <SuccessMessage>
+                                {imported === 1
+                                    ? "La til 1 kontakt."
+                                    : `La til ${imported} kontakter.`}
+                            </SuccessMessage>
+                        )}
+                        {contacts.length > 0 && (
+                            <Flex direction="column" gap="xs">
+                                <Text id="kontakter-i-koden">Kontakter i koden</Text>
+                                <List className={styles.chips} aria-labelledby="kontakter-i-koden">
+                                    {contacts.map((contact, index) => (
+                                        <ListItem key={index}>
+                                            <Chip
+                                                variant="input"
+                                                aria-label={`Fjern ${contact.name || "kontakt uten navn"}`}
+                                                // Navnet skal ikke havne i sporingsattributter.
+                                                trackingProps={{ id: "fjern-kontakt" }}
+                                                onClick={() =>
+                                                    setContacts((current) =>
+                                                        current.filter((_, i) => i !== index),
+                                                    )
+                                                }
+                                            >
+                                                {contact.name || contact.email || contact.phone}
+                                            </Chip>
+                                        </ListItem>
+                                    ))}
+                                </List>
+                            </Flex>
+                        )}
+                        {contacts.length > 0 && (
+                            <Title as="h2" size="xs">
+                                Legg til en kontakt til
+                            </Title>
                         )}
                         <TextInput
                             label="Navn"

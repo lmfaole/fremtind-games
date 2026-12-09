@@ -59,3 +59,9 @@ export const vcardPayload = ({ name, phone, email, organization }: Contact) => {
         .filter(Boolean)
         .join("\r\n");
 };
+
+/**
+ * Flere kontakter i én kode: vCard-blokkene settes etter hverandre. Ikke alle kameraapper leser
+ * mer enn den første.
+ */
+export const vcardsPayload = (contacts: Contact[]) => contacts.map(vcardPayload).join("\r\n");

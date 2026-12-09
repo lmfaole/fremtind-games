@@ -23,3 +23,16 @@
         width: auto;
     }
 }
+
+// Jøkuls liste gir semantikken; kulepunktene passer ikke til chips.
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--jkl-spacing-8);
+    padding: 0;
+    list-style: none;
+
+    > * {
+        padding: 0;
+    }
+}
