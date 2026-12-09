@@ -1,0 +1,8 @@
+@use "@fremtind/jokul/styles/jkl";
+
+// Fullbredde på mobil, der knappene er lette å treffe. Fra medium skjerm får de naturlig bredde.
+.group {
+    @include jkl.from-medium-device {
+        align-items: flex-start;
+    }
+}

@@ -59,6 +59,8 @@ export interface Quiz {
     imageAlt: string;
     /** Bannerbilde øverst på quizens egen forside (`/quizer/<slug>/`). Sti under `public/`. */
     heroImage: string;
+    /** Utsnitt av `heroImage` i det brede banneret, som CSS `object-position`. Standard `center`. */
+    heroImagePosition?: string;
     sections: Section[];
     /** Spørsmålene i visningsrekkefølge: seksjon for seksjon, i rekkefølgen i `sections`. */
     questions: Question[];

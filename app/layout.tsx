@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { PostHogInit } from "@/analytics/PostHogInit";
 import { applyStoredBrandScript } from "@/brand";
+import { SiteHeader } from "@/ui/SiteHeader";
 import "./globals.scss";
 
 export const metadata: Metadata = {
@@ -20,6 +21,7 @@ const RootLayout = ({ children }: { children: ReactNode }) => (
             font-family (NavLink, Breadcrumb, Card, Expander …) nettleserfonten. */}
         <body className="jkl">
             <PostHogInit />
+            <SiteHeader />
             {children}
         </body>
     </html>

@@ -1,7 +1,6 @@
 // Jøkul 6.3.0 har ingen "use client"-direktiver, så komponentene kan ikke
 // rendres i en Server Component.
 "use client";
-import { Button } from "@fremtind/jokul/button";
 import { Flex } from "@fremtind/jokul/flex";
 import { Image } from "@fremtind/jokul/image";
 import { Logo } from "@fremtind/jokul/logo";
@@ -12,6 +11,7 @@ import { Text, Title } from "@fremtind/jokul/typography";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { makeSvg, svgToPng } from "@/qr/make";
 import { quizUrl, SITE_URL, vcardPayload, type WifiSecurity, wifiPayload } from "@/qr/payload";
+import { ButtonGroup } from "@/quiz/ButtonGroup";
 import { quizzes } from "@/quizzes";
 import styles from "./page.module.scss";
 
@@ -97,7 +97,7 @@ const QrPage = () => {
                     QR-generator
                 </Title>
                 <Text>
-                    Velg hva koden skal inneholde. Fargen følger valgt tema. Koden lages i
+                    Velg hva koden skal inneholde. Fargen følger valgt merkevare. Koden lages i
                     nettleseren din, og ingenting sendes noe sted.
                 </Text>
                 <Select
@@ -190,14 +190,18 @@ const QrPage = () => {
                                 alt={`QR-kode (${types.find((option) => option.value === type)?.label})`}
                             />
                         </div>
-                        <Flex direction="column" alignItems="center" gap="8">
-                            <Button variant="primary" onClick={downloadPng}>
-                                Last ned PNG
-                            </Button>
-                            <Button variant="ghost" onClick={downloadSvg}>
-                                Last ned SVG
-                            </Button>
-                        </Flex>
+                        <ButtonGroup
+                            mainAction={{
+                                type: "button",
+                                children: "Last ned PNG",
+                                onClick: downloadPng,
+                            }}
+                            secondaryAction={{
+                                type: "button",
+                                children: "Last ned SVG",
+                                onClick: downloadSvg,
+                            }}
+                        />
                     </>
                 ) : (
                     <Text subdued>

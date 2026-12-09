@@ -11,33 +11,15 @@
     display: block;
     width: 100%;
     height: var(--jkl-spacing-104-168);
-    object-fit: cover;
-}
 
-.header {
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--jkl-spacing-l);
-    width: 100%;
-    max-width: var(--jkl-breakpoint-large);
-    margin: 0 auto;
-    padding: var(--jkl-spacing-l) var(--jkl-spacing-l) 0;
+    // Jøkuls Image har to img-er (plassholder og bilde) med object-fit: cover. Utsnittet settes per bilde.
+    img {
+        object-position: var(--hero-image-position);
+    }
 }
 
 .back {
     align-self: flex-start;
-}
-
-.logo {
-    display: inline-flex;
-
-    // SVG-en har bare viewBox, så uten høyde faller den sammen. Symbolet er tegnet i et utsnitt uten tom plass rundt.
-    svg {
-        height: var(--jkl-spacing-40);
-        width: auto;
-    }
 }
 
 .text {

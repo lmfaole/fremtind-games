@@ -1,10 +1,16 @@
 @use "@fremtind/jokul/styles/base.scss";
 @use "@fremtind/jokul/styles/components.scss";
 
-// Sidene fyller viewporten med `min-height: 100%` mot en html/body på 100 % høyde.
-html,
-body {
+// Headeren ligger i rotlayouten. Siden under fyller resten av viewporten med `flex: 1`.
+html {
     height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    margin: 0;
 }
 
 // Jøkul lar inputfelt krympe til innholdet sitt. Her skal de alltid fylle

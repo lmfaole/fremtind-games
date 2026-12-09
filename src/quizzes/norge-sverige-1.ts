@@ -16,6 +16,7 @@ export default defineQuiz({
     image: "/goteborg.jpg",
     imageAlt: "Gothia Towers i Göteborg",
     heroImage: "/goteborg.jpg",
+    heroImagePosition: "center 65%",
     sections,
     questions: [
         {

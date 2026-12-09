@@ -1,8 +1,8 @@
 // Jøkul 6.3.0 har ingen "use client"-direktiver, så komponentene kan ikke
 // rendres i en Server Component.
 "use client";
+import { Button } from "@fremtind/jokul/button";
 import { HamburgerIcon } from "@fremtind/jokul/icon";
-import { IconButton } from "@fremtind/jokul/icon-button";
 import { Menu, MenuDivider, MenuItem } from "@fremtind/jokul/menu";
 import { quizzes } from "@/quizzes";
 import { tools } from "@/tools";
@@ -13,11 +13,7 @@ import { tools } from "@/tools";
  */
 export const SiteMenu = () => (
     <Menu
-        triggerElement={
-            <IconButton aria-label="Meny">
-                <HamburgerIcon />
-            </IconButton>
-        }
+        triggerElement={<Button variant="ghost" icon={<HamburgerIcon />} aria-label="Meny" />}
         initialPlacement="bottom-end"
     >
         <MenuItem as="a" href="/">

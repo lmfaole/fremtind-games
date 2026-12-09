@@ -51,10 +51,11 @@ const QuizHome = () => {
                 : undefined;
 
     return (
-        <main className={styles.page} data-theme="dark">
+        <main className={styles.page}>
             <Hero
                 title={quiz.title}
                 image={quiz.heroImage}
+                imagePosition={quiz.heroImagePosition}
                 back={{ href: "/", label: "Alle quizer" }}
             >
                 <Text size="l">{quiz.description}</Text>

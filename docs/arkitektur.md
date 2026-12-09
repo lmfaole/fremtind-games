@@ -24,7 +24,7 @@ Lagnavn og medlemmer lagres bare i `sessionStorage` og brukes ikke videre.
 
 ## Quizmodell
 
-En quiz er en `Quiz` (`src/quiz/types.ts`): `slug`, `title`, `description`, `image` (kortet på forsiden), `imageAlt`, `heroImage` (bannerbilde øverst på quizens egen forside), `sections`, `questions` og valgfri `opens`/`closes`. Hver quiz bor i `src/quizzes/<slug>.ts` og lages med `defineQuiz`, som sorterer spørsmålene etter seksjon (`questions`) og beholder rekkefølgen i filen som `allQuestions`, så `pnpm check` også ser spørsmål med ukjent seksjon. `src/quizzes/index.ts` eksporterer `quizzes` (rekkefølgen på forsiden) og `getQuiz(slug)`. Fellesfunksjonene `isCorrect`, `isAnswered`, `answerKeys` og `sectionOf` ligger i `src/quiz/answers.ts` og tar spørsmål eller quiz som parameter.
+En quiz er en `Quiz` (`src/quiz/types.ts`): `slug`, `title`, `description`, `image` (kortet på forsiden), `imageAlt`, `heroImage` (bannerbilde øverst på quizens egen forside), valgfri `heroImagePosition` (utsnitt som CSS `object-position`), `sections`, `questions` og valgfri `opens`/`closes`. Hver quiz bor i `src/quizzes/<slug>.ts` og lages med `defineQuiz`, som sorterer spørsmålene etter seksjon (`questions`) og beholder rekkefølgen i filen som `allQuestions`, så `pnpm check` også ser spørsmål med ukjent seksjon. `src/quizzes/index.ts` eksporterer `quizzes` (rekkefølgen på forsiden) og `getQuiz(slug)`. Fellesfunksjonene `isCorrect`, `isAnswered`, `answerKeys` og `sectionOf` ligger i `src/quiz/answers.ts` og tar spørsmål eller quiz som parameter.
 
 Filene under `src/quiz/types.ts`, `answers.ts`, `status.ts` og `src/quizzes/` importerer hverandre med relative stier og `.ts`, uten `@/`-aliaset, fordi `pnpm check` og `pnpm test` kjører dem direkte i Node.
 
@@ -58,13 +58,13 @@ Hvert spørsmål har sin egen URL, slik at en refresh ikke starter quizen på ny
 
 Alt ligger i nettleseren, og alle lese- og skrivefunksjoner tåler at lagring er blokkert.
 
-| Nøkkel                            | Lager            | Innhold                                | Fil                   |
-| --------------------------------- | ---------------- | -------------------------------------- | --------------------- |
-| `fremtind-games:<slug>:svar`      | `sessionStorage` | `Record<spørsmåls-id, string[]>`       | `src/quiz/storage.ts` |
-| `fremtind-games:<slug>:lag`       | `sessionStorage` | Lagnavn (`string`)                     | `src/quiz/storage.ts` |
-| `fremtind-games:<slug>:medlemmer` | `sessionStorage` | Medlemmer (`string[]`)                 | `src/quiz/storage.ts` |
-| `fremtind-games:<slug>:fullfort`  | `localStorage`   | Fullført resultat (svar), låser quizen | `src/quiz/storage.ts` |
-| `fremtind-games:brand`            | `localStorage`   | Valgt tema (`data-brand` på `<html>`)  | `src/brand.ts`        |
+| Nøkkel                            | Lager            | Innhold                                    | Fil                   |
+| --------------------------------- | ---------------- | ------------------------------------------ | --------------------- |
+| `fremtind-games:<slug>:svar`      | `sessionStorage` | `Record<spørsmåls-id, string[]>`           | `src/quiz/storage.ts` |
+| `fremtind-games:<slug>:lag`       | `sessionStorage` | Lagnavn (`string`)                         | `src/quiz/storage.ts` |
+| `fremtind-games:<slug>:medlemmer` | `sessionStorage` | Medlemmer (`string[]`)                     | `src/quiz/storage.ts` |
+| `fremtind-games:<slug>:fullfort`  | `localStorage`   | Fullført resultat (svar), låser quizen     | `src/quiz/storage.ts` |
+| `fremtind-games:brand`            | `localStorage`   | Valgt merkevare (`data-brand` på `<html>`) | `src/brand.ts`        |
 
 Alle lagringsfunksjonene tar quizens slug, slik at quizene ikke deler svar eller lås. Før quizene fikk hver sin nøkkel lå det fullførte resultatet i `fremtind-games:fullfort`. `readCompleted("norge-sverige-1")` flytter den gamle nøkkelen til den nye ved lesing (idempotent: uten gammel nøkkel skjer ingenting, og en eksisterende ny verdi overskrives ikke), så de som allerede har fullført fortsatt er låst. `sessionStorage` er ikke migrert.
 
@@ -82,7 +82,7 @@ Alle lagringsfunksjonene tar quizens slug, slik at quizene ikke deler svar eller
 
 Forsiden er en liste over alle quizer i `quizzes` (`src/quizzes/index.ts`), i den rekkefølgen de står der. Hver quiz vises som et Jøkul-`Card` (med `CardImage`, tittel og antall spørsmål) som lenker til `/quizer/<slug>/lag/`. Er quizen fullført i denne nettleseren (se «Bare én gjennomspilling»), vises «X av N poeng» (delpoeng gir desimaler) og kortet lenker til `/quizer/<slug>/resultat/` i stedet. Poengene leses fra `localStorage` etter hydrering (`readScore` i `src/quiz/score.ts`), så den statiske HTML-en aldri viser dem. Kort for quizer utenfor åpningstiden er beskrevet under «Åpningstid».
 
-Siden er satt sammen for hånd. Jøkul har ingen forside-, hero- eller bannermal i storybooken, så `/` låner `data-theme="dark"` på seksjonen (som i footeren i `Bedriftsmarked`) slik at `--jkl-color-*` løses til mørke verdier via `light-dark()`. Tittelen ligger utenfor et kort og får derfor eksplisitt hvit farge. Bakgrunnen er `public/fjell.jpg` som vanlig CSS `background-image` (`fixed`, med skrim) — Jøkuls `Image` kan ikke dekke hele viewporten. `CardImage` får ikke egen `width`, siden den setter negativ margin etter kortets padding.
+Oppsettet låner fra fremtind.no. `SiteHeader` (symbollogo og hamburgermeny) ligger i rotlayouten på alle sider, og `<body>` er en flex-kolonne der siden under fyller resten med `flex: 1`. Forsiden og quizens forside har `Hero`: et kant-til-kant-banner (Jøkuls `Image`, høyde `--jkl-spacing-104-168`) med tittel under. Utsnittet styres med `imagePosition` (CSS `object-position`), for quizer via `heroImagePosition`. Under ligger «Quizer» og «Verktøy» (`src/tools/index.ts`) som `Card` i samme rutenett. Temaet følger systeminnstillingen via Jøkuls `color-scheme: light dark`; ingen side setter `data-theme`. `CardImage` får ikke egen `width`, siden den setter negativ margin etter kortets padding.
 
 `public/fjell.jpg` er et fjellsilhuett i solnedgang fra [Unsplash](https://unsplash.com/photos/gray-mountain-ridge-Pn-r8vL2nuM), skalert ned til 2400×1600. `public/goteborg.jpg` (Gothia Towers, Göteborg) er bildet på quizkortet, hentet fra [Unsplash](https://unsplash.com/photos/1614331358979-b83b729df836) og komprimert til 1500×2000.
 
@@ -113,7 +113,7 @@ Lag en feature flag eller et eksperiment i PostHog, og legg flagget i `EXPERIMEN
 
 ### Samtykke: ingen banner
 
-Analyse er ikke «nødvendig funksjonalitet» etter ekomloven § 3-15, så lagring eller lesing på enheten (cookie, `sessionStorage`, `localStorage`) til statistikk krever samtykke. Løsningen unngår det ved å **ikke lagre noe på enheten til analyse eller statistikk**: PostHog bruker `persistence: "memory"`, og `sessionId` ligger i en modulvariabel. Det som ligger i `sessionStorage`/`localStorage` (svar, lagnavn, medlemmer, tema) er nødvendig funksjonalitet.
+Analyse er ikke «nødvendig funksjonalitet» etter ekomloven § 3-15, så lagring eller lesing på enheten (cookie, `sessionStorage`, `localStorage`) til statistikk krever samtykke. Løsningen unngår det ved å **ikke lagre noe på enheten til analyse eller statistikk**: PostHog bruker `persistence: "memory"`, og `sessionId` ligger i en modulvariabel. Det som ligger i `sessionStorage`/`localStorage` (svar, lagnavn, medlemmer, merkevare) er nødvendig funksjonalitet.
 
 Følger for utviklere:
 

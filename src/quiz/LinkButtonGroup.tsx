@@ -2,6 +2,7 @@
 "use client";
 import { Button } from "@fremtind/jokul/button";
 import { Flex } from "@fremtind/jokul/flex";
+import styles from "./ButtonGroup.module.scss";
 
 interface LinkAction {
     href: string;
@@ -14,7 +15,7 @@ interface LinkAction {
  */
 export const LinkButtonGroup = ({ main, className }: { main: LinkAction; className?: string }) => (
     <Flex
-        className={className ? `jkl-button-group ${className}` : "jkl-button-group"}
+        className={className ? `${styles.group} ${className}` : styles.group}
         direction="column"
         alignItems="stretch"
         gap="8"

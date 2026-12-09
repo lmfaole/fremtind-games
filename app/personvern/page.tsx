@@ -36,7 +36,7 @@ const Personvern = () => (
                 Svarene dine, lagnavn og medlemmer lagres i nettleseren (sessionStorage) mens du
                 spiller, slik at en refresh ikke starter quizen på nytt. Når du er ferdig, lagres
                 svarene dine også varig i nettleseren (localStorage), slik at quizen bare kan tas én
-                gang og du kan se resultatet ditt igjen. Valgt tema lagres også. Dette forlater
+                gang og du kan se resultatet ditt igjen. Valgt merkevare lagres også. Dette forlater
                 aldri enheten din.
             </Text>
             <Title as="h2" size="m">

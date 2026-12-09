@@ -1,6 +1,6 @@
 .page {
     box-sizing: border-box;
-    min-height: 100%;
+    flex: 1;
     padding-bottom: var(--jkl-spacing-xl);
     background-color: var(--jkl-color-background-page);
     color: var(--jkl-color-text-default);

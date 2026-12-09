@@ -19,7 +19,7 @@ Oppsett og fallgruver med Jøkul `6.3.0`.
 - Hex, navngitte farger og fargefunksjoner (`rgb()`, `hsl()`, `color-mix()` …) er forbudt.
 - Media queries skal bruke Jøkuls mixins: `@use "@fremtind/jokul/styles/jkl";` og `@include jkl.from-medium-device { … }`.
 
-**TSX** (`.oxlintrc.json` og `scripts/oxlint-jokul-elements.mjs`): HTML-elementer Jøkul har komponenter for er forbudt i `app/` og `src/`, også via `<Flex as="…">`. Det gjelder `a`, `button`, `input`, `select`, `textarea`, `label`, `h1`–`h6`, `p`, `ul`/`ol`/`li`, tabeller, `img`, `dl`/`dt`/`dd`, `details`/`summary`, `dialog` og `progress`. Feilmeldingen sier hvilken komponent du skal bruke. `Title as="h2"`, `MenuItem as="a"` o.l. er lov, for der rendrer Jøkul elementet.
+**TSX** (`.oxlintrc.json` og `scripts/oxlint-jokul-elements.mjs`): HTML-elementer Jøkul har komponenter for er forbudt i `app/` og `src/`, også via `<Flex as="…">`. Det gjelder `a`, `button`, `input`, `select`, `textarea`, `label`, `h1`–`h6`, `p`, `ul`/`ol`/`li`, tabeller, `img`, `dl`/`dt`/`dd`, `details`/`summary`, `dialog` og `progress`. Feilmeldingen sier hvilken komponent du skal bruke. `Title as="h2"`, `MenuItem as="a"` o.l. er lov, for der rendrer Jøkul elementet. `@fremtind/jokul/icon-button` er forbudt med `no-restricted-imports`: ikonknapper er `Button` med `icon` og `aria-label`.
 
 Dekker ikke Jøkul behovet, spør først. Unntak skrives med begrunnelse rett over linjen, f.eks. `{/* oxlint-disable-next-line fremtind/jokul-elements -- Jøkul har ingen logolenke … */}`.
 

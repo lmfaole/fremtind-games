@@ -16,6 +16,7 @@ export default defineQuiz({
     image: "/soloppgang.jpg",
     imageAlt: "Silhuetter av fjell og tåke i oransje soloppgang",
     heroImage: "/soloppgang.jpg",
+    heroImagePosition: "center 55%",
     sections,
     questions: [
         // Mat og drikke

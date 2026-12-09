@@ -4,7 +4,6 @@
 import { Card, CardImage } from "@fremtind/jokul/card";
 import { Flex } from "@fremtind/jokul/flex";
 import { Link } from "@fremtind/jokul/link";
-import { LinkList, LinkListLink } from "@fremtind/jokul/link-list";
 import { ListItem, UnorderedList } from "@fremtind/jokul/list";
 import { Select } from "@fremtind/jokul/select";
 import { Text, Title } from "@fremtind/jokul/typography";
@@ -34,8 +33,8 @@ const Home = () => {
     }, []);
 
     return (
-        <div className={styles.page} data-theme="dark">
-            <Hero title="Fremtind games" image="/fjell.jpg">
+        <div className={styles.page}>
+            <Hero title="Fremtind games" image="/fjell.jpg" imagePosition="center 65%">
                 <Text size="l">Quizer om Norge og Sveriges popkultur og historie.</Text>
             </Hero>
             <main className={`${styles.bar} ${styles.main}`}>
@@ -113,13 +112,27 @@ const Home = () => {
                         })}
                     </UnorderedList>
                 </section>
-                <LinkList label="Verktøy">
-                    {tools.map((tool) => (
-                        <LinkListLink key={tool.slug} href={tool.href}>
-                            {tool.title}
-                        </LinkListLink>
-                    ))}
-                </LinkList>
+                <section aria-labelledby="verktoy">
+                    <Title as="h2" size="l" id="verktoy" className={styles.sectionTitle}>
+                        Verktøy
+                    </Title>
+                    <UnorderedList className={styles.list}>
+                        {tools.map((tool) => (
+                            <ListItem key={tool.slug} className={styles.item}>
+                                <Card as="a" href={tool.href} padding="m" className={styles.card}>
+                                    <Flex direction="column" gap="xs">
+                                        <Title as="h3" size="m">
+                                            {tool.title}
+                                        </Title>
+                                        <Text size="s" subdued>
+                                            {tool.description}
+                                        </Text>
+                                    </Flex>
+                                </Card>
+                            </ListItem>
+                        ))}
+                    </UnorderedList>
+                </section>
             </main>
             <footer className={styles.footer}>
                 <Flex
@@ -128,7 +141,7 @@ const Home = () => {
                     className={`${styles.bar} ${styles.footerContent}`}
                 >
                     <Select
-                        label="Velg tema"
+                        label="Velg merkevare"
                         width="100%"
                         value={brand}
                         items={brands.map(({ value, label }) => ({ value, label }))}

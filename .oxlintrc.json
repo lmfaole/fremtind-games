@@ -9,5 +9,18 @@
                 "fremtind/jokul-elements": "error"
             }
         }
-    ]
+    ],
+    "rules": {
+        "no-restricted-imports": [
+            "error",
+            {
+                "paths": [
+                    {
+                        "name": "@fremtind/jokul/icon-button",
+                        "message": "Bruk Button med icon-prop og aria-label i stedet for IconButton."
+                    }
+                ]
+            }
+        ]
+    }
 }
