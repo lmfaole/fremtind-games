@@ -2,6 +2,7 @@
 import { Accordion, ExpandablePanel } from "@fremtind/jokul/expander";
 import { Flex } from "@fremtind/jokul/flex";
 import { ListItem, OrderedList } from "@fremtind/jokul/list";
+import { SummaryTable, SummaryTableRow } from "@fremtind/jokul/summary-table";
 import { Text, Title } from "@fremtind/jokul/typography";
 import { useEffect, useState } from "react";
 import { fetchStats, track, type Stats } from "@/analytics";
@@ -47,23 +48,47 @@ const ResultPage = () => {
 
     return (
         <Flex direction="column" gap="m" className={styles.page}>
-            <Title as="h1" size="l">
+            <Title as="h1" size="xl">
                 {score === undefined
                     ? "Regner ut resultatet …"
                     : `Du fikk ${formatPoints(score)} av ${questions.length} poeng`}
+            </Title>
+            {score !== undefined && (
+                <SummaryTable
+                    caption="Poeng per seksjon"
+                    header={["Seksjon", "Poeng"]}
+                    body={sections.map((section) => {
+                        const inSection = questions.filter(
+                            (question) => question.section === section.id,
+                        );
+                        return (
+                            <SummaryTableRow
+                                key={section.id}
+                                header={section.title}
+                                content={`${formatPoints(sumPoints(inSection, answers))} av ${inSection.length}`}
+                            />
+                        );
+                    })}
+                    footer={
+                        <SummaryTableRow
+                            header="Totalt"
+                            content={`${formatPoints(score)} av ${questions.length}`}
+                        />
+                    }
+                />
+            )}
+            <Title as="h2" size="m">
+                Fasit
             </Title>
             <Accordion outlined>
                 {sections.map((section) => {
                     const inSection = questions.filter(
                         (question) => question.section === section.id,
                     );
-                    const points = sumPoints(inSection, answers);
 
                     return (
                         <ExpandablePanel key={section.id}>
-                            <ExpandablePanel.Header>
-                                {section.title}: {formatPoints(points)} av {inSection.length} poeng
-                            </ExpandablePanel.Header>
+                            <ExpandablePanel.Header>{section.title}</ExpandablePanel.Header>
                             <ExpandablePanel.Content>
                                 <OrderedList className={styles.answers}>
                                     {inSection.map((question) => (
