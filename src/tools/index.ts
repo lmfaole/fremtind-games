@@ -10,7 +10,7 @@ export const tools: readonly Tool[] = [
     {
         slug: "qr",
         title: "QR-generator",
-        description: "Lag en QR-kode med Fremtind-logo av en lenke eller tekst.",
+        description: "Lag QR-koder for lenker, quizer, Wi-Fi og kontakter.",
         href: "/qr/",
     },
 ];

@@ -20,33 +20,33 @@ fremtind.games: statiske quizer (Next.js 16, `output: "export"`, React 19, Jøku
 
 ## Filkart
 
-| Sti                                | Innhold                                                                                                            |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `src/quizzes/<slug>.ts`            | Én quiz: metadata, seksjoner, spørsmål, valgfri `opens`/`closes`                                                   |
-| `src/quizzes/index.ts`             | `quizzes` (rekkefølgen på forsiden) og `getQuiz(slug)`. Registrer her                                              |
-| `src/tools/index.ts`               | `tools` (verktøy på forsiden, under «Verktøy»). Registrer nye verktøy her                                          |
-| `src/quiz/types.ts`                | `Quiz`, `Question`-typene og `defineQuiz`                                                                          |
-| `src/quiz/answers.ts`              | `isCorrect`, `isAnswered`, `answerKeys`, `sectionOf`                                                               |
-| `src/quiz/status.ts`               | `quizStatus` (åpningstid) og datoformatering                                                                       |
-| `src/quiz/QuizGate.tsx`            | Sperrer lag, medlemmer og spørsmål utenfor åpningstiden                                                            |
-| `src/quiz/QuestionPage.tsx`        | UI for ett spørsmål (klientkomponent)                                                                              |
-| `src/quiz/storage.ts`              | Lagring per quiz-slug (svar, lagnavn, medlemmer, fullført)                                                         |
-| `src/quiz/score.ts`                | `readScore`: poeng for en fullført quiz, brukt av forsiden                                                         |
-| `src/analytics/`                   | Valgfri statistikk: `sendAnswer`, `fetchStats`, `QuestionStats`                                                    |
-| `src/pwa/`                         | Service worker-registrering, oppdateringsmelding, installasjon og push-opt-in                                      |
-| `scripts/build-sw.mjs`             | Genererer `out/sw.js` fra `sw.template.js` etter bygg (`postbuild`)                                                |
-| `src/brand.ts`                     | Temavalg i `localStorage`                                                                                          |
-| `app/page.tsx`                     | Forside: seksjonene «Quizer» og «Verktøy» som `Card`, med heldekkende bakgrunn                                     |
-| `app/qr/page.tsx`                  | QR-generator: lenke eller tekst til PNG/SVG med Jøkul-logo i midten og tekstfargen fra temaet, lages i nettleseren |
-| `app/quizer/[slug]/`               | Layout med `generateStaticParams`, quizens forside, `lag`, `medlemmer`, `resultat`                                 |
-| `app/quizer/[slug]/(steg)/[step]/` | Server Component, genererer (slug, steg), videresender til `QuestionPage`                                          |
-| `app/quiz/…`                       | Gamle URL-er: tynne sider som omdirigerer til `/quizer/norge-sverige-1/…`                                          |
-| `app/globals.scss`                 | Globale stiler og overstyringer av Jøkul                                                                           |
-| `scripts/check-questions.ts`       | Validering bak `pnpm check`                                                                                        |
-| `scripts/copy-fonts.mjs`           | Kopierer Jøkul-fonter til `public/fonts` (kjøres av `predev`/`prebuild`)                                           |
-| `.github/workflows/`               | `ci.yml` (verify + build) og `deploy.yml` (GitHub Pages fra `main`)                                                |
-| `.github/hooks/`                   | Copilot CLI-hooks: minner om reglene ved start og krever Jøkul-undersøkelse før UI-endringer                       |
-| `docs/`                            | Arkitektur, Jøkul-fallgruver, deploy                                                                               |
+| Sti                                | Innhold                                                                                                                           |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `src/quizzes/<slug>.ts`            | Én quiz: metadata, seksjoner, spørsmål, valgfri `opens`/`closes`                                                                  |
+| `src/quizzes/index.ts`             | `quizzes` (rekkefølgen på forsiden) og `getQuiz(slug)`. Registrer her                                                             |
+| `src/tools/index.ts`               | `tools` (verktøy på forsiden, under «Verktøy»). Registrer nye verktøy her                                                         |
+| `src/quiz/types.ts`                | `Quiz`, `Question`-typene og `defineQuiz`                                                                                         |
+| `src/quiz/answers.ts`              | `isCorrect`, `isAnswered`, `answerKeys`, `sectionOf`                                                                              |
+| `src/quiz/status.ts`               | `quizStatus` (åpningstid) og datoformatering                                                                                      |
+| `src/quiz/QuizGate.tsx`            | Sperrer lag, medlemmer og spørsmål utenfor åpningstiden                                                                           |
+| `src/quiz/QuestionPage.tsx`        | UI for ett spørsmål (klientkomponent)                                                                                             |
+| `src/quiz/storage.ts`              | Lagring per quiz-slug (svar, lagnavn, medlemmer, fullført)                                                                        |
+| `src/quiz/score.ts`                | `readScore`: poeng for en fullført quiz, brukt av forsiden                                                                        |
+| `src/analytics/`                   | Valgfri statistikk: `sendAnswer`, `fetchStats`, `QuestionStats`                                                                   |
+| `src/pwa/`                         | Service worker-registrering, oppdateringsmelding, installasjon og push-opt-in                                                     |
+| `scripts/build-sw.mjs`             | Genererer `out/sw.js` fra `sw.template.js` etter bygg (`postbuild`)                                                               |
+| `src/brand.ts`                     | Temavalg i `localStorage`                                                                                                         |
+| `app/page.tsx`                     | Forside: seksjonene «Quizer» og «Verktøy» som `Card`, med heldekkende bakgrunn                                                    |
+| `app/qr/page.tsx`                  | QR-generator: lenke, quiz, Wi-Fi eller kontakt til PNG/SVG med Jøkul-logo i midten og tekstfargen fra temaet, lages i nettleseren |
+| `app/quizer/[slug]/`               | Layout med `generateStaticParams`, quizens forside, `lag`, `medlemmer`, `resultat`                                                |
+| `app/quizer/[slug]/(steg)/[step]/` | Server Component, genererer (slug, steg), videresender til `QuestionPage`                                                         |
+| `app/quiz/…`                       | Gamle URL-er: tynne sider som omdirigerer til `/quizer/norge-sverige-1/…`                                                         |
+| `app/globals.scss`                 | Globale stiler og overstyringer av Jøkul                                                                                          |
+| `scripts/check-questions.ts`       | Validering bak `pnpm check`                                                                                                       |
+| `scripts/copy-fonts.mjs`           | Kopierer Jøkul-fonter til `public/fonts` (kjøres av `predev`/`prebuild`)                                                          |
+| `.github/workflows/`               | `ci.yml` (verify + build) og `deploy.yml` (GitHub Pages fra `main`)                                                               |
+| `.github/hooks/`                   | Copilot CLI-hooks: minner om reglene ved start og krever Jøkul-undersøkelse før UI-endringer                                      |
+| `docs/`                            | Arkitektur, Jøkul-fallgruver, deploy                                                                                              |
 
 Import-alias: `@/*` peker til `src/*`.
 

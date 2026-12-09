@@ -3,11 +3,15 @@
 "use client";
 import { Button } from "@fremtind/jokul/button";
 import { Flex } from "@fremtind/jokul/flex";
+import { SegmentedControl, SegmentedControlButton } from "@fremtind/jokul/segmented-control";
 import { Logo } from "@fremtind/jokul/logo";
+import { Select } from "@fremtind/jokul/select";
 import { TextInput } from "@fremtind/jokul/text-input";
 import { Text, Title } from "@fremtind/jokul/typography";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { makeSvg, svgToPng } from "@/qr/make";
+import { quizUrl, SITE_URL, vcardPayload, type WifiSecurity, wifiPayload } from "@/qr/payload";
+import { quizzes } from "@/quizzes";
 import styles from "./page.module.scss";
 
 const download = (href: string, filename: string) => {
@@ -17,8 +21,30 @@ const download = (href: string, filename: string) => {
     link.click();
 };
 
+const types = [
+    { value: "lenke", label: "Lenke" },
+    { value: "quiz", label: "Quiz" },
+    { value: "wifi", label: "Wi-Fi" },
+    { value: "kontakt", label: "Kontakt" },
+] as const;
+
+const securities: { value: WifiSecurity; label: string }[] = [
+    { value: "WPA", label: "WPA/WPA2/WPA3" },
+    { value: "WEP", label: "WEP" },
+    { value: "nopass", label: "Ingen" },
+];
+
 const QrPage = () => {
-    const [text, setText] = useState("https://fremtind.games");
+    const [type, setType] = useState<(typeof types)[number]["value"]>("lenke");
+    const [text, setText] = useState(SITE_URL);
+    const [quiz, setQuiz] = useState(quizzes[0].slug);
+    const [ssid, setSsid] = useState("");
+    const [password, setPassword] = useState("");
+    const [security, setSecurity] = useState<WifiSecurity>("WPA");
+    const [name, setName] = useState("");
+    const [phone, setPhone] = useState("");
+    const [email, setEmail] = useState("");
+    const [organization, setOrganization] = useState("");
     const [color, setColor] = useState<string>();
 
     // SVG-en bygges som streng, så Jøkuls Logo rendres skjult og innholdet leses ut av DOM-en.
@@ -35,7 +61,12 @@ const QrPage = () => {
         setLogo(svg?.innerHTML);
     }, []);
 
-    const value = text.trim();
+    const value = {
+        lenke: text.trim(),
+        quiz: quizUrl(quiz),
+        wifi: ssid.trim() ? wifiPayload(ssid.trim(), password, security) : "",
+        kontakt: name.trim() ? vcardPayload({ name, phone, email, organization }) : "",
+    }[type];
     const svg = useMemo(
         () => (value && logo && color ? makeSvg(value, color, logo) : null),
         [value, color, logo],
@@ -67,21 +98,100 @@ const QrPage = () => {
                     QR-generator
                 </Title>
                 <Text>
-                    Skriv inn en lenke eller tekst. Fargen følger valgt tema. Koden lages i
+                    Velg hva koden skal inneholde. Fargen følger valgt tema. Koden lages i
                     nettleseren din, og ingenting sendes noe sted.
                 </Text>
-                <TextInput
-                    label="Lenke eller tekst"
-                    value={text}
-                    autoComplete="off"
-                    onChange={(event) => setText(event.target.value)}
-                />
+                <SegmentedControl legend="Type" labelProps={{ srOnly: true }}>
+                    {types.map((option) => (
+                        <SegmentedControlButton
+                            key={option.value}
+                            name="type"
+                            value={option.value}
+                            checked={type === option.value}
+                            onChange={() => setType(option.value)}
+                        >
+                            {option.label}
+                        </SegmentedControlButton>
+                    ))}
+                </SegmentedControl>
+                {type === "lenke" && (
+                    <TextInput
+                        label="Lenke eller tekst"
+                        value={text}
+                        autoComplete="off"
+                        onChange={(event) => setText(event.target.value)}
+                    />
+                )}
+                {type === "quiz" && (
+                    <Select
+                        label="Quiz"
+                        width="100%"
+                        value={quiz}
+                        items={quizzes.map(({ slug, title }) => ({ value: slug, label: title }))}
+                        onChange={(event) => setQuiz(event.target.value)}
+                    />
+                )}
+                {type === "wifi" && (
+                    <>
+                        <TextInput
+                            label="Nettverksnavn"
+                            value={ssid}
+                            autoComplete="off"
+                            onChange={(event) => setSsid(event.target.value)}
+                        />
+                        <Select
+                            label="Sikkerhet"
+                            width="100%"
+                            value={security}
+                            items={securities}
+                            onChange={(event) => setSecurity(event.target.value as WifiSecurity)}
+                        />
+                        {security !== "nopass" && (
+                            <TextInput
+                                label="Passord"
+                                value={password}
+                                autoComplete="off"
+                                onChange={(event) => setPassword(event.target.value)}
+                            />
+                        )}
+                    </>
+                )}
+                {type === "kontakt" && (
+                    <>
+                        <TextInput
+                            label="Navn"
+                            value={name}
+                            autoComplete="off"
+                            onChange={(event) => setName(event.target.value)}
+                        />
+                        <TextInput
+                            label="Telefon"
+                            type="tel"
+                            value={phone}
+                            autoComplete="off"
+                            onChange={(event) => setPhone(event.target.value)}
+                        />
+                        <TextInput
+                            label="E-post"
+                            type="email"
+                            value={email}
+                            autoComplete="off"
+                            onChange={(event) => setEmail(event.target.value)}
+                        />
+                        <TextInput
+                            label="Organisasjon"
+                            value={organization}
+                            autoComplete="off"
+                            onChange={(event) => setOrganization(event.target.value)}
+                        />
+                    </>
+                )}
                 {svg ? (
                     <>
                         <div className={styles.preview}>
                             <img
                                 src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`}
-                                alt={`QR-kode for ${value}`}
+                                alt={`QR-kode (${types.find((option) => option.value === type)?.label})`}
                             />
                         </div>
                         <Flex direction="column" alignItems="center" gap="8">

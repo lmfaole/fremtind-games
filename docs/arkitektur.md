@@ -14,7 +14,7 @@ Hvordan quizen er satt sammen: ruter, spørsmål, seksjoner, lagring og sider. J
 | `/quizer/<slug>/resultat`  | Oppsummering, regnet ut fra de lagrede svarene               | `app/quizer/[slug]/(steg)/resultat/page.tsx`  |
 | `/quiz/…`                  | Gamle URL-er, omdirigerer til `/quizer/norge-sverige-1/…`    | `app/quiz/**`                                 |
 | `/personvern`              | Personvernerklæring                                          | `app/personvern/page.tsx`                     |
-| `/qr`                      | QR-generator (klientside, biblioteket `qrcode`)              | `app/qr/page.tsx`                             |
+| `/qr`                      | QR-generator: lenke, quiz, Wi-Fi, kontakt (`qrcode`, klient) | `app/qr/page.tsx`                             |
 
 `app/quizer/[slug]/layout.tsx` er en Server Component med `generateStaticParams` over `quizzes`, og barnesidene (forsiden, `lag`, `medlemmer`, `resultat`) arver sluggen derfra. Sidene som viser spørsmål ligger i route-gruppen `(steg)`, hvis layout gir den polstrede `<main>`-rammen; quizens forside ligger utenfor gruppen, siden den er heldekkende og har sin egen `<main>`. Gruppen påvirker ikke URL-ene. `[step]` har sin egen `generateStaticParams` som lager alle kombinasjoner av (slug, steg). Klientsidene henter quizen med `useQuiz()` (`useParams` + `getQuiz`). Antall spørsmål følger `quiz.questions`, og `next.config.ts` har `trailingSlash: true`.
 
