@@ -3,7 +3,6 @@
 "use client";
 import { Button } from "@fremtind/jokul/button";
 import { Flex } from "@fremtind/jokul/flex";
-import { SegmentedControl, SegmentedControlButton } from "@fremtind/jokul/segmented-control";
 import { Logo } from "@fremtind/jokul/logo";
 import { Select } from "@fremtind/jokul/select";
 import { TextInput } from "@fremtind/jokul/text-input";
@@ -101,19 +100,15 @@ const QrPage = () => {
                     Velg hva koden skal inneholde. Fargen følger valgt tema. Koden lages i
                     nettleseren din, og ingenting sendes noe sted.
                 </Text>
-                <SegmentedControl legend="Type" labelProps={{ srOnly: true }}>
-                    {types.map((option) => (
-                        <SegmentedControlButton
-                            key={option.value}
-                            name="type"
-                            value={option.value}
-                            checked={type === option.value}
-                            onChange={() => setType(option.value)}
-                        >
-                            {option.label}
-                        </SegmentedControlButton>
-                    ))}
-                </SegmentedControl>
+                <Select
+                    label="Type"
+                    width="100%"
+                    value={type}
+                    items={[...types]}
+                    onChange={(event) =>
+                        setType(event.target.value as (typeof types)[number]["value"])
+                    }
+                />
                 {type === "lenke" && (
                     <TextInput
                         label="Lenke eller tekst"
