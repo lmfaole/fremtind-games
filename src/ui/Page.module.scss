@@ -1,6 +1,6 @@
 @use "@fremtind/jokul/styles/jkl";
 
-// Samme bredde og innrykk som headeren. Smale sider midtstilles innenfor, to-kolonnesider fyller bredden.
+// Samme bredde og innrykk som headeren, så alle sider deler kolonne.
 .page {
     box-sizing: border-box;
     flex: 1;
@@ -18,11 +18,6 @@
     flex-direction: column;
     gap: var(--jkl-spacing-m);
     width: 100%;
-}
-
-.narrow {
-    max-width: var(--jkl-breakpoint-medium);
-    margin-inline: auto;
 }
 
 .columns {

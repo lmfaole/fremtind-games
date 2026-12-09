@@ -1,5 +1,3 @@
-@use "@fremtind/jokul/styles/jkl";
-
 .hero {
     display: flex;
     flex-direction: column;
@@ -24,11 +22,4 @@
     max-width: var(--jkl-breakpoint-large);
     margin: 0 auto;
     padding: 0 var(--jkl-spacing-l);
-}
-
-@include jkl.from-medium-device {
-    // Tekstkolonnen holdes smal, så linjene ikke blir for lange.
-    .text > * {
-        max-width: var(--jkl-breakpoint-medium);
-    }
 }

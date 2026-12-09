@@ -41,7 +41,7 @@ fremtind.games: statiske quizer (Next.js 16, `output: "export"`, React 19, Jøku
 | `src/ui/Hero.tsx`                                                         | Bannerbilde (utsnitt via `imagePosition`), valgfri tilbake-`NavLink`, tittel og tekst. Forsiden og quizens forside                |
 | `src/ui/SiteMenu.tsx`                                                     | Hamburgermeny (Jøkul `Menu`) med forside, quizer og verktøy fra registrene                                                        |
 | `src/ui/SiteFooter.tsx`                                                   | Felles bunntekst i rotlayouten: «Velg merkevare» og personvern                                                                    |
-| `src/ui/Page.tsx`                                                         | Ramme for undersider uten banner: `narrow` (midtstilt), `wide` eller to kolonner med `aside`                                      |
+| `src/ui/Page.tsx`                                                         | Ramme for undersider uten banner: samme bredde som headeren, to kolonner med `aside`                                              |
 | `src/ui/BackLink.tsx`                                                     | Tilbakelenke (`NavLink back`) øverst på sider                                                                                     |
 | `src/contacts/ContactPickButton.tsx`                                      | «Hent fra kontakter», vises bare der Contact Picker finnes                                                                        |
 | `src/brand.ts`                                                            | Merkevarer fra Jøkuls `BRANDS` og valget i `localStorage`                                                                         |
