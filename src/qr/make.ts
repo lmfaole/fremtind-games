@@ -1,11 +1,5 @@
 import { create } from "qrcode";
 
-export const colors = [
-    { value: "#0E0D0C", label: "Svart" },
-    { value: "#00383D", label: "Petrol" },
-    { value: "#003782", label: "Blå" },
-] as const;
-
 // Logosymbolet dekker ca. 6 % av arealet (med kantmarg), godt innenfor det høy feilkorreksjon (H) tåler.
 const LOGO_SHARE = 0.2;
 const QUIET_ZONE = 4;

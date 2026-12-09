@@ -4,11 +4,10 @@
 import { Button } from "@fremtind/jokul/button";
 import { Flex } from "@fremtind/jokul/flex";
 import { Logo } from "@fremtind/jokul/logo";
-import { Select } from "@fremtind/jokul/select";
 import { TextInput } from "@fremtind/jokul/text-input";
 import { Text, Title } from "@fremtind/jokul/typography";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { colors, makeSvg, svgToPng } from "@/qr/make";
+import { makeSvg, svgToPng } from "@/qr/make";
 import styles from "./page.module.scss";
 
 const download = (href: string, filename: string) => {
@@ -20,12 +19,17 @@ const download = (href: string, filename: string) => {
 
 const QrPage = () => {
     const [text, setText] = useState("https://fremtind.games");
-    const [color, setColor] = useState<string>(colors[0].value);
+    const [color, setColor] = useState<string>();
 
     // SVG-en bygges som streng, så Jøkuls Logo rendres skjult og innholdet leses ut av DOM-en.
     const logoRef = useRef<HTMLDivElement>(null);
     const [logo, setLogo] = useState<string>();
     useEffect(() => {
+        // Jøkuls tekstfarge følger valgt merkevare. Lyst tema tvinges, siden koden alltid har hvit bunn.
+        const token = getComputedStyle(logoRef.current!).getPropertyValue(
+            "--jkl-color-text-default",
+        );
+        setColor(token.trim() || "#000");
         const svg = logoRef.current?.querySelector("svg");
         svg?.querySelector("title")?.remove();
         setLogo(svg?.innerHTML);
@@ -33,7 +37,7 @@ const QrPage = () => {
 
     const value = text.trim();
     const svg = useMemo(
-        () => (value && logo ? makeSvg(value, color, logo) : null),
+        () => (value && logo && color ? makeSvg(value, color, logo) : null),
         [value, color, logo],
     );
 
@@ -50,7 +54,7 @@ const QrPage = () => {
 
     return (
         <main className={styles.page}>
-            <div hidden ref={logoRef}>
+            <div hidden ref={logoRef} data-theme="light">
                 <Logo isSymbol centered />
             </div>
             <Flex direction="column" gap="m">
@@ -63,21 +67,14 @@ const QrPage = () => {
                     QR-generator
                 </Title>
                 <Text>
-                    Skriv inn en lenke eller tekst. Koden lages i nettleseren din, og ingenting
-                    sendes noe sted.
+                    Skriv inn en lenke eller tekst. Fargen følger valgt tema. Koden lages i
+                    nettleseren din, og ingenting sendes noe sted.
                 </Text>
                 <TextInput
                     label="Lenke eller tekst"
                     value={text}
                     autoComplete="off"
                     onChange={(event) => setText(event.target.value)}
-                />
-                <Select
-                    label="Farge"
-                    width="100%"
-                    value={color}
-                    items={colors.map(({ value, label }) => ({ value, label }))}
-                    onChange={(event) => setColor(event.target.value)}
                 />
                 {svg ? (
                     <>
