@@ -21,7 +21,7 @@
         "worker:verify": "pnpm --filter fremtind-games-worker typecheck && pnpm --filter fremtind-games-worker test"
     },
     "dependencies": {
-        "@fremtind/jokul": "next",
+        "@fremtind/jokul": "^6.3.0",
         "next": "^16.4.6",
         "posthog-js": "^1.451.2",
         "react": "^19.1.0",

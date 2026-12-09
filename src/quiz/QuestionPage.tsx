@@ -1,5 +1,5 @@
 "use client";
-import { ButtonGroup } from "@fremtind/jokul/button-group";
+import { ButtonGroup } from "@/quiz/ButtonGroup";
 import { CheckboxPanel } from "@fremtind/jokul/checkbox-panel";
 import { Flex } from "@fremtind/jokul/flex";
 import { FieldGroup } from "@fremtind/jokul/input-group";
@@ -129,7 +129,7 @@ export const QuestionPage = ({ slug, index }: { slug: string; index: number }) =
                         legend={question.question}
                         description={question.description}
                         errorLabel={error}
-                        labelProps={{ variant: "large", pageHeading: true }}
+                        labelProps={{ variant: "large" }}
                     >
                         {question.type === "choice" &&
                             question.options.map((option) => (

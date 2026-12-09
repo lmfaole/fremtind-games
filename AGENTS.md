@@ -58,7 +58,7 @@ Import-alias: `@/*` peker til `src/*`.
 
 Detaljer og begrunnelser: [docs/jokul.md](docs/jokul.md) og [docs/arkitektur.md](docs/arkitektur.md).
 
-- Jøkul `6.1.0-next.7` har ingen `"use client"`. Sider som bruker Jøkul-komponenter må selv ha `"use client"`, ellers feiler bygget med `useRef is not a function`. Unntak: `app/quizer/[slug]/(steg)/[step]/page.tsx`, `app/quizer/[slug]/layout.tsx`, `app/quiz/layout.tsx` og `app/quiz/[step]/page.tsx`, som bare bruker egne klientkomponenter.
+- Jøkul `6.3.0` har ingen `"use client"`. Sider som bruker Jøkul-komponenter må selv ha `"use client"`, ellers feiler bygget med `useRef is not a function`. Unntak: `app/quizer/[slug]/(steg)/[step]/page.tsx`, `app/quizer/[slug]/layout.tsx`, `app/quiz/layout.tsx` og `app/quiz/[step]/page.tsx`, som bare bruker egne klientkomponenter.
 - `Flex asChild` virker ikke i Server Components. Bruk `as="hgroup"` o.l.
 - `<body className="jkl">` i `app/layout.tsx` er påkrevd for font og farger. Ikke fjern.
 - `Flex` mangler `layout`, `center`, `fill` og responsive gaps, og det finnes ingen `Grid`-komponent. Storybook-maler kan ikke kopieres rett. Bruk `display: grid` eller media queries.
@@ -70,7 +70,7 @@ Detaljer og begrunnelser: [docs/jokul.md](docs/jokul.md) og [docs/arkitektur.md]
 - `/quiz/…` er gamle URL-er som må fortsette å omdirigere. `app/quiz/[step]` og `app/quizer/[slug]/(steg)/[step]` har hvert sitt segmentnavn på sitt nivå; ikke innfør et annet dynamisk segmentnavn på samme nivå.
 - Svar lagres som `string[]` i `sessionStorage`, også for `choice`, `text` og `number`. `number`-svar sammenlignes numerisk. Poeng regnes av `pointsFor` (0–1 per spørsmål, delpoeng på `multi` og `number` med `tolerance`); `isCorrect` betyr full pott.
 - Statistikk styres av `NEXT_PUBLIC_API_URL` ved bygg. Uten den skal alt i `src/analytics/` være no-op. Send aldri lagnavn, medlemmer eller fritekst-label.
-- Jøkul er låst til dist-tag `next`. Ikke bump den ved vanlige oppdateringer.
+- Jøkul følger dist-tag `latest` (`^6.3.0`). `ButtonGroup` er fjernet, bruk `src/quiz/ButtonGroup.tsx`.
 
 - PostHog: bare eksplisitte hendelser via `track()` i `src/analytics`. Aldri send lagnavn, medlemsnavn eller fritekst, og aldri lagre noe i cookie/`sessionStorage`/`localStorage` til analyse (ingen samtykkebanner, se docs). Se [docs/arkitektur.md](docs/arkitektur.md#posthog-atferdsanalyse-og-ab-testing).
 

@@ -1,5 +1,5 @@
 "use client";
-import { ButtonGroup } from "@fremtind/jokul/button-group";
+import { ButtonGroup } from "@/quiz/ButtonGroup";
 import { Flex } from "@fremtind/jokul/flex";
 import { NavLink } from "@fremtind/jokul/nav-link";
 import { TextInput } from "@fremtind/jokul/text-input";
