@@ -45,7 +45,7 @@ Svaret lagres alltid som en `string[]`, også for typene som bare tar én verdi 
 
 ## Seksjoner
 
-Hver quiz har sin egen `sections`-liste (for `norge-sverige-1`: popkultur, historie, moderne teknologi, Norge og Sverige), og hvert spørsmål har en `section`-id. Spørsmålene kan stå i vilkårlig rekkefølge i filen — `questions` sorteres seksjon for seksjon etter `sections`, og rutene `/quizer/<slug>/N` følger den rekkefølgen. Hvert spørsmål kan hoppes over med «Hopp over» (`ButtonGroup` i `src/quiz`), som lagrer et tomt svar. Seksjonens navn vises over hvert spørsmål, og resultatsiden viser poeng per seksjon og grupperer fasiten etter seksjon. En ny seksjon er én linje i `sections` pluss spørsmålene.
+Hver quiz har sin egen `sections`-liste (for `norge-sverige-1`: popkultur, historie, moderne teknologi, Norge og Sverige), og hvert spørsmål har en `section`-id. Spørsmålene kan stå i vilkårlig rekkefølge i filen — `questions` sorteres seksjon for seksjon etter `sections`, og rutene `/quizer/<slug>/N` følger den rekkefølgen. Hvert spørsmål kan hoppes over med «Hopp over» (`ButtonGroup` i `src/quiz`), som lagrer et tomt svar. Seksjonens navn vises over hvert spørsmål, sammen med fremdriften, under tilbakelenken. Spørsmålet er sidens h1, og `FieldGroup`-legenden er skjult (`srOnly`) så skjermlesere fortsatt får den i feltgruppen. Resultatsiden viser poeng per seksjon og grupperer fasiten etter seksjon. En ny seksjon er én linje i `sections` pluss spørsmålene.
 
 ## Én side per spørsmål
 

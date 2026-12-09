@@ -7,7 +7,7 @@ import { NumberInput } from "@fremtind/jokul/number-input";
 import { ProgressBar } from "@fremtind/jokul/progress-bar";
 import { RadioPanel } from "@fremtind/jokul/radio-panel";
 import { TextInput } from "@fremtind/jokul/text-input";
-import { Text } from "@fremtind/jokul/typography";
+import { Text, Title } from "@fremtind/jokul/typography";
 import { useRouter } from "next/navigation";
 import { type FormEventHandler, useEffect, useState } from "react";
 import { sendAnswer, track } from "@/analytics";
@@ -105,6 +105,11 @@ export const QuestionPage = ({ slug, index }: { slug: string; index: number }) =
 
     return (
         <>
+            <BackLink
+                href={index === 0 ? `/quizer/${slug}/medlemmer/` : `/quizer/${slug}/${index}/`}
+            >
+                {index === 0 ? "Lagmedlemmer" : "Forrige spørsmål"}
+            </BackLink>
             <Flex direction="column" gap="xs">
                 <ProgressBar
                     aria-valuenow={index + 1}
@@ -115,18 +120,18 @@ export const QuestionPage = ({ slug, index }: { slug: string; index: number }) =
                     {sectionOf(quiz, question).title} · Spørsmål {index + 1} av {questions.length}
                 </Text>
             </Flex>
-            <BackLink
-                href={index === 0 ? `/quizer/${slug}/medlemmer/` : `/quizer/${slug}/${index}/`}
-            >
-                {index === 0 ? "Lagmedlemmer" : "Forrige spørsmål"}
-            </BackLink>
             <Flex as="form" direction="column" gap="m" className={styles.form} onSubmit={submit}>
+                {/* Spørsmålene er lange, så de får size m i stedet for l som de andre stegene. */}
+                <Title as="h1" size="m">
+                    {question.question}
+                </Title>
                 <Flex direction="column" gap="m" asChild>
                     <FieldGroup
                         legend={question.question}
                         description={question.description}
                         errorLabel={error}
-                        labelProps={{ variant: "large" }}
+                        // Spørsmålet er sidens h1; legend gjentar det for skjermlesere i feltgruppen.
+                        labelProps={{ srOnly: true }}
                     >
                         {question.type === "choice" &&
                             question.options.map((option) => (
