@@ -30,6 +30,7 @@ fremtind.games: statiske quizer (Next.js 16, `output: "export"`, React 19, Jøku
 | `src/quiz/types.ts`                                                       | `Quiz`, `Question`-typene og `defineQuiz`                                                                                         |
 | `src/quiz/answers.ts`                                                     | `isCorrect`, `isAnswered`, `answerKeys`, `sectionOf`                                                                              |
 | `src/quiz/status.ts`                                                      | `quizStatus` (åpningstid) og datoformatering                                                                                      |
+| `src/quiz/duration.ts`                                                    | `estimatedMinutes`: omtrentlig tid for en quiz                                                                                    |
 | `src/quiz/QuizGate.tsx`                                                   | Sperrer lag, medlemmer og spørsmål utenfor åpningstiden                                                                           |
 | `src/quiz/QuestionPage.tsx`                                               | UI for ett spørsmål (klientkomponent)                                                                                             |
 | `src/quiz/storage.ts`                                                     | Lagring per quiz-slug (svar, lagnavn, medlemmer, fullført)                                                                        |

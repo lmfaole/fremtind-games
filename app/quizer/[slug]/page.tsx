@@ -1,9 +1,15 @@
 // Jøkul 6.3.0 har ingen "use client"-direktiver, så komponentene kan ikke
 // rendres i en Server Component.
 "use client";
+import {
+    DescriptionDetail,
+    DescriptionList,
+    DescriptionTerm,
+} from "@fremtind/jokul/description-list";
 import { Text } from "@fremtind/jokul/typography";
 import { useEffect, useState } from "react";
 import { formatPoints } from "@/quiz/answers";
+import { estimatedMinutes } from "@/quiz/duration";
 import { LinkButtonGroup } from "@/quiz/LinkButtonGroup";
 import { readScore } from "@/quiz/score";
 import { formatQuizTime, quizStatus, type QuizStatus } from "@/quiz/status";
@@ -59,9 +65,16 @@ const QuizHome = () => {
                 back={{ href: "/", label: "Alle quizer" }}
             >
                 <Text size="l">{quiz.description}</Text>
-                <Text size="s" subdued>
-                    {quiz.questions.length} spørsmål
-                </Text>
+                <DescriptionList alignment="horizontal" separators>
+                    <DescriptionTerm>Spørsmål</DescriptionTerm>
+                    <DescriptionDetail>{quiz.questions.length}</DescriptionDetail>
+                    <DescriptionTerm>Tid</DescriptionTerm>
+                    <DescriptionDetail>Ca. {estimatedMinutes(quiz)} minutter</DescriptionDetail>
+                    <DescriptionTerm>Seksjoner</DescriptionTerm>
+                    <DescriptionDetail>
+                        {quiz.sections.map((section) => section.title).join(", ")}
+                    </DescriptionDetail>
+                </DescriptionList>
                 {completed && (
                     <Text>
                         <strong>
