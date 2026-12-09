@@ -3,6 +3,7 @@ const context = [
     "Regler for dette repoet (AGENTS.md):",
     "1. Undersøk Jøkul først: før hver oppgave, sjekk hva Jøkul tilbyr (komponenter, ikoner, logo, tokens, hooks, utilities i node_modules/@fremtind/jokul/build/es og docs/jokul.md). Bruk det som finnes i stedet for å lage eget eller kopiere markup.",
     "2. Spør underveis: bruk ask_user, ett spørsmål om gangen, i planlegging, implementering og ferdigstilling. Ikke gjett ved uklare krav eller designvalg.",
+    "3. Designskills: ved designarbeid, bruk skillen impeccable (audit, critique, polish, layout, typeset m.fl.) og frontend-design som støtte, men Jøkul har forrang. Ikke finn på fonter, farger eller avstander utenfor Jøkul-tokens. Etter UI-endringer rapporterer en detektor-hook funn: rett opp det som ikke skyldes Jøkul, og spør brukeren om resten.",
     "Endringer i .tsx/.scss under app/ og src/ blokkeres til Jøkul er undersøkt i sesjonen.",
 ].join("\n");
 

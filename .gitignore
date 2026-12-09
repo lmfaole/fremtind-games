@@ -10,3 +10,7 @@ public/fonts/
 .env*
 !.env.example
 .wrangler/
+
+# Impeccable-motorbinær lastes ned ved første kjøring
+.github/skills/impeccable/scripts/bin/
+.impeccable/config.local.json

@@ -5,3 +5,4 @@ public
 pnpm-lock.yaml
 worker/.wrangler
 worker/worker-configuration.d.ts
+.github/skills/
