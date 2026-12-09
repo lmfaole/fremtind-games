@@ -4,17 +4,17 @@ Hvordan quizen er satt sammen: ruter, spørsmål, seksjoner, lagring og sider. J
 
 ## Ruter
 
-| Rute                       | Innhold                                                         | Fil                                           |
-| -------------------------- | --------------------------------------------------------------- | --------------------------------------------- |
-| `/`                        | Forside med bannerbilde, quizkort og verktøyliste, temavelger   | `app/page.tsx`                                |
-| `/quizer/<slug>`           | Quizens forside: beskrivelse, fakta, eget bilde, start/resultat | `app/quizer/[slug]/page.tsx`                  |
-| `/quizer/<slug>/lag`       | Lagnavn, før første spørsmål                                    | `app/quizer/[slug]/(steg)/lag/page.tsx`       |
-| `/quizer/<slug>/medlemmer` | Opptil fire lagmedlemmer                                        | `app/quizer/[slug]/(steg)/medlemmer/page.tsx` |
-| `/quizer/<slug>/1` … `/N`  | Ett spørsmål per side (1-basert)                                | `app/quizer/[slug]/(steg)/[step]/page.tsx`    |
-| `/quizer/<slug>/resultat`  | Oppsummering, regnet ut fra de lagrede svarene                  | `app/quizer/[slug]/(steg)/resultat/page.tsx`  |
-| `/quiz/…`                  | Gamle URL-er, omdirigerer til `/quizer/norge-sverige-1/…`       | `app/quiz/**`                                 |
-| `/personvern`              | Personvernerklæring                                             | `app/personvern/page.tsx`                     |
-| `/qr`                      | QR-generator: lenke, quiz, Wi-Fi, kontakt (`qrcode`, klient)    | `app/qr/page.tsx`                             |
+| Rute                       | Innhold                                                                                                                                                                          | Fil                                           |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| `/`                        | Forside med bannerbilde, quizkort og verktøyliste, temavelger                                                                                                                    | `app/page.tsx`                                |
+| `/quizer/<slug>`           | Quizens forside: beskrivelse, fakta, eget bilde, start/resultat                                                                                                                  | `app/quizer/[slug]/page.tsx`                  |
+| `/quizer/<slug>/lag`       | Lagnavn, før første spørsmål                                                                                                                                                     | `app/quizer/[slug]/(steg)/lag/page.tsx`       |
+| `/quizer/<slug>/medlemmer` | Opptil fire lagmedlemmer                                                                                                                                                         | `app/quizer/[slug]/(steg)/medlemmer/page.tsx` |
+| `/quizer/<slug>/1` … `/N`  | Ett spørsmål per side (1-basert)                                                                                                                                                 | `app/quizer/[slug]/(steg)/[step]/page.tsx`    |
+| `/quizer/<slug>/resultat`  | Oppsummering, regnet ut fra de lagrede svarene                                                                                                                                   | `app/quizer/[slug]/(steg)/resultat/page.tsx`  |
+| `/quiz/…`                  | Gamle URL-er, omdirigerer til `/quizer/norge-sverige-1/…`                                                                                                                        | `app/quiz/**`                                 |
+| `/personvern`              | Personvernerklæring                                                                                                                                                              | `app/personvern/page.tsx`                     |
+| `/qr`                      | QR-generator: lenke, quiz, Wi-Fi, kontakt (`qrcode`, klient). http(s)-lenker får usynlig UTM-sporing via `withTracking` (`src/qr/payload.ts`); quizer også `utm_campaign=<slug>` | `app/qr/page.tsx`                             |
 
 `app/quizer/[slug]/layout.tsx` er en Server Component med `generateStaticParams` over `quizzes`, og barnesidene (forsiden, `lag`, `medlemmer`, `resultat`) arver sluggen derfra. Sidene som viser spørsmål ligger i route-gruppen `(steg)`, hvis layout gir den polstrede `<main>`-rammen; quizens forside ligger utenfor gruppen, siden den har eget bannerbilde og sin egen `<main>`. Gruppen påvirker ikke URL-ene. `[step]` har sin egen `generateStaticParams` som lager alle kombinasjoner av (slug, steg). Klientsidene henter quizen med `useQuiz()` (`useParams` + `getQuiz`). Antall spørsmål følger `quiz.questions`, og `next.config.ts` har `trailingSlash: true`.
 

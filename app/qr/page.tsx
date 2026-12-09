@@ -17,7 +17,14 @@ import { ContactPickButton } from "@/contacts/ContactPickButton";
 import { pickContacts } from "@/contacts/picker";
 import { type Contact, parseVcards } from "@/contacts/vcard";
 import { makeSvg, svgToPng } from "@/qr/make";
-import { quizUrl, SITE_URL, vcardPayload, type WifiSecurity, wifiPayload } from "@/qr/payload";
+import {
+    quizUrl,
+    SITE_URL,
+    vcardPayload,
+    type WifiSecurity,
+    wifiPayload,
+    withTracking,
+} from "@/qr/payload";
 import { quizzes } from "@/quizzes";
 import { BackLink } from "@/ui/BackLink";
 import { Page } from "@/ui/Page";
@@ -118,8 +125,8 @@ const QrPage = () => {
     }, []);
 
     const value = {
-        lenke: text.trim(),
-        quiz: quizUrl(quiz),
+        lenke: withTracking(text.trim()),
+        quiz: withTracking(quizUrl(quiz), quiz),
         wifi: ssid.trim() ? wifiPayload(ssid.trim(), password, security) : "",
         kontakt: name.trim() ? vcardPayload({ name, phone, email, organization }) : "",
     }[type];

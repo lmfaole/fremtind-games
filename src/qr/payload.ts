@@ -2,6 +2,26 @@ export const SITE_URL = "https://fremtind.games";
 
 export const quizUrl = (slug: string) => `${SITE_URL}/quizer/${slug}/`;
 
+/**
+ * Legger UTM-parametre på nettadresser, så besøk via QR-koder kan skilles ut i analysen.
+ * Tekst som ikke er en http(s)-adresse, og lenker som alt har UTM-parametre, lar vi være,
+ * så sporing brukeren har satt selv ikke blandes med vår.
+ */
+export const withTracking = (value: string, campaign?: string) => {
+    let url: URL;
+    try {
+        url = new URL(value);
+    } catch {
+        return value;
+    }
+    if (!/^https?:$/.test(url.protocol)) return value;
+    if ([...url.searchParams.keys()].some((key) => key.startsWith("utm_"))) return value;
+    url.searchParams.set("utm_source", "qr-generator");
+    url.searchParams.set("utm_medium", "qr");
+    if (campaign) url.searchParams.set("utm_campaign", campaign);
+    return url.toString();
+};
+
 export type WifiSecurity = "WPA" | "WEP" | "nopass";
 
 // Wi-Fi-formatet bruker backslash foran tegnene som ellers skiller felter.
