@@ -24,7 +24,7 @@ export const LinkButtonGroup = ({
     <Flex
         className={className ? `jkl-button-group ${className}` : "jkl-button-group"}
         direction="column"
-        alignItems="center"
+        alignItems="stretch"
         gap="8"
     >
         <Button as="a" href={main.href} variant="primary">

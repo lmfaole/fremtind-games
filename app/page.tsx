@@ -3,6 +3,7 @@
 "use client";
 import { Card, CardImage } from "@fremtind/jokul/card";
 import { Flex } from "@fremtind/jokul/flex";
+import { LinkList, LinkListLink } from "@fremtind/jokul/link-list";
 import { Select } from "@fremtind/jokul/select";
 import { Text, Title } from "@fremtind/jokul/typography";
 import { useEffect, useState } from "react";
@@ -14,6 +15,7 @@ import { readScore } from "@/quiz/score";
 import { formatQuizTime, type QuizStatus, quizStatus } from "@/quiz/status";
 import { quizzes } from "@/quizzes";
 import { tools } from "@/tools";
+import { Hero } from "@/ui/Hero";
 import styles from "./page.module.scss";
 
 const Home = () => {
@@ -33,8 +35,10 @@ const Home = () => {
 
     return (
         <div className={styles.page} data-theme="dark">
+            <Hero title="Fremtind games" image="/fjell.jpg">
+                <Text size="l">Quizer om Norge og Sveriges popkultur og historie.</Text>
+            </Hero>
             <main className={`${styles.bar} ${styles.main}`}>
-                <h1 className="jkl-sr-only">Fremtind games</h1>
                 <section aria-labelledby="quizer">
                     <Title as="h2" size="l" id="quizer" className={styles.sectionTitle}>
                         Quizer
@@ -109,27 +113,13 @@ const Home = () => {
                         })}
                     </ul>
                 </section>
-                <section aria-labelledby="verktoy">
-                    <Title as="h2" size="l" id="verktoy" className={styles.sectionTitle}>
-                        Verktøy
-                    </Title>
-                    <ul className={styles.list}>
-                        {tools.map((tool) => (
-                            <li key={tool.slug}>
-                                <Card as="a" href={tool.href} padding="m" className={styles.card}>
-                                    <Flex direction="column" gap="xs">
-                                        <Title as="h3" size="m">
-                                            {tool.title}
-                                        </Title>
-                                        <Text size="s" subdued>
-                                            {tool.description}
-                                        </Text>
-                                    </Flex>
-                                </Card>
-                            </li>
-                        ))}
-                    </ul>
-                </section>
+                <LinkList label="Verktøy">
+                    {tools.map((tool) => (
+                        <LinkListLink key={tool.slug} href={tool.href}>
+                            {tool.title}
+                        </LinkListLink>
+                    ))}
+                </LinkList>
             </main>
             <footer className={styles.footer}>
                 <Flex

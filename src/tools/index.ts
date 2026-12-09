@@ -1,7 +1,6 @@
 export interface Tool {
     slug: string;
     title: string;
-    description: string;
     href: string;
 }
 
@@ -10,7 +9,6 @@ export const tools: readonly Tool[] = [
     {
         slug: "qr",
         title: "QR-generator",
-        description: "Lag QR-koder for lenker, quizer, Wi-Fi og kontakter.",
         href: "/qr/",
     },
 ];

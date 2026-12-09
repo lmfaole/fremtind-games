@@ -1,33 +1,14 @@
 .page {
-    position: relative;
     box-sizing: border-box;
     min-height: 100%;
     display: flex;
     flex-direction: column;
-    // Reservefarge til bildet er lastet.
-    background-color: #0e0d0c;
-    background-image: url("/fjell.jpg");
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
+    background-color: var(--jkl-color-background-page);
+    color: var(--jkl-color-text-default);
 }
 
-// Demper bildet, slik at tittel og kort leses tydelig.
-.page::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background-color: rgb(14 13 12 / 0.4);
-    pointer-events: none;
-}
-
-// Footer har egen, tett bakgrunn, så teksten alltid leses uavhengig av bildet.
 .footer {
-    position: relative;
-    background-color: rgb(14 13 12 / 0.92);
-    backdrop-filter: blur(8px);
-    color: #fff;
-    border-top: 1px solid rgb(255 255 255 / 0.12);
+    border-top: 1px solid var(--jkl-color-border-subdued);
     padding-bottom: env(safe-area-inset-bottom);
 }
 
@@ -45,15 +26,12 @@
     display: flex;
     flex-direction: column;
     gap: var(--jkl-spacing-l);
-    // Uten header må innholdet selv holde seg unna statuslinjen i installert app.
-    padding-top: calc(var(--jkl-spacing-xl) + env(safe-area-inset-top));
+    padding-top: var(--jkl-spacing-xl);
     padding-bottom: var(--jkl-spacing-xl);
 }
 
-// Tittelen ligger utenfor et kort, så den får eksplisitt hvit farge (se docs/arkitektur.md).
 .sectionTitle {
     margin: 0 0 var(--jkl-spacing-m);
-    color: #fff;
 }
 
 .list {

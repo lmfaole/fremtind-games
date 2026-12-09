@@ -57,7 +57,7 @@ export interface Quiz {
     /** Bildet på quizens kort på forsiden. Sti under `public/`, f.eks. `/goteborg.jpg`. */
     image: string;
     imageAlt: string;
-    /** Heldekkende bakgrunn på quizens egen forside (`/quizer/<slug>/`). Sti under `public/`. */
+    /** Bannerbilde øverst på quizens egen forside (`/quizer/<slug>/`). Sti under `public/`. */
     heroImage: string;
     sections: Section[];
     /** Spørsmålene i visningsrekkefølge: seksjon for seksjon, i rekkefølgen i `sections`. */

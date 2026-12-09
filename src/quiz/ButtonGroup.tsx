@@ -10,7 +10,7 @@ interface Action {
 }
 
 /**
- * Erstatter Jøkuls `ButtonGroup`, som ble fjernet i 6.x. Hovedhandling over eventuell sekundærhandling.
+ * Erstatter Jøkuls `ButtonGroup`, som ble fjernet i 6.x. Knappene har full bredde, med hovedhandling over eventuell sekundærhandling.
  */
 export const ButtonGroup = ({
     mainAction,
@@ -21,7 +21,7 @@ export const ButtonGroup = ({
     secondaryAction?: Action;
     className?: string;
 }) => (
-    <Flex className={className} direction="column" alignItems="center" gap="8">
+    <Flex className={className} direction="column" alignItems="stretch" gap="8">
         <Button {...mainAction} variant="primary" />
         {secondaryAction && <Button {...secondaryAction} variant="ghost" />}
     </Flex>

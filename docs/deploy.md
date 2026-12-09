@@ -18,7 +18,7 @@ DNS hos domeneleverandøren:
 - Står det en proxy-bryter i DNS-panelet (Cloudflares oransje sky), skal den være **av** / «DNS only». GitHub må se forespørselen for å utstede og fornye Let's Encrypt-sertifikatet; proxying gir ellers redirect-loop eller «certificate not yet created».
 - IP-ene over bør sjekkes mot [GitHubs dokumentasjon](https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site) før bruk.
 
-**Ingen `basePath`.** Med eget apex-domene ligger nettstedet på rota, så `next.config.ts` setter ikke `basePath`. Skal nettstedet i stedet serves på `lmfaole.github.io/<repo>/`, må `basePath` settes _og_ `public/CNAME` slettes — de to utelukker hverandre, og med begge aktive blir hver URL `https://fremtind.games/<repo>/…` og gir 404 på sider, CSS, JS og bakgrunnsbildet.
+**Ingen `basePath`.** Med eget apex-domene ligger nettstedet på rota, så `next.config.ts` setter ikke `basePath`. Skal nettstedet i stedet serves på `lmfaole.github.io/<repo>/`, må `basePath` settes _og_ `public/CNAME` slettes — de to utelukker hverandre, og med begge aktive blir hver URL `https://fremtind.games/<repo>/…` og gir 404 på sider, CSS, JS og bildene.
 
 `basePath` skriver dessuten **ikke** om `url()` inne i CSS. Jøkul hardkoder fontene absolutt (`url("/fonts/Jokul-Icons.woff2")`), så med `basePath` satt lastes siden og CSS-en riktig fra `/<repo>/…` mens fontene bes om fra vertsrota og gir 404 — tekst og ikoner faller tilbake til nettleserfonten. Trengs `basePath` likevel, må Jøkuls `$webfonts-dir` konfigureres til samme prefiks _før_ `base.scss` lastes:
 

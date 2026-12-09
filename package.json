@@ -36,5 +36,11 @@
         "prettier": "^3.10.1",
         "sass": "^1.85.0",
         "typescript": "^7.0.2"
-    }
+    },
+    "browserslist": [
+        "chrome >= 123",
+        "safari >= 17.5",
+        "firefox >= 120",
+        "edge >= 123"
+    ]
 }
