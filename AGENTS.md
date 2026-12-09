@@ -96,6 +96,14 @@ Detaljer og begrunnelser: [docs/jokul.md](docs/jokul.md) og [docs/arkitektur.md]
 - Kjør `pnpm verify` før commit, og `pnpm build` og `pnpm a11y` ved endringer i `app/`, `src/` eller konfigurasjon.
 - Undersøk Jøkul først: før hver oppgave, sjekk hva Jøkul allerede tilbyr (komponenter, ikoner, logo, tokens, hooks, utilities i `node_modules/@fremtind/jokul/build/es`, og `docs/jokul.md`). Bruk det som finnes i stedet for å lage eget eller kopiere markup. Lag egen løsning bare når Jøkul ikke dekker behovet, og begrunn det.
 - Interaktive beslutninger: brukeren eier valgene i design og implementering. Følg skillen `interaktiv`: spør med `ask_user` (ett spørsmål om gangen, med alternativer og anbefaling først) om design, oppførsel, omfang og avveininger i planlegging, implementering og ferdigstilling. Ikke gjett, og ikke spør om det du kan slå opp. Før hver commit med synlige endringer: vis skjermbilder (mobil og desktop) og be om godkjenning.
+- Løs globalt, ikke én gang: finn årsaken og rett den der den rammer alle sider. Ingen engangsfikser. Velg i denne rekkefølgen:
+    1. Jøkul-komponent, -variant eller -token.
+    2. Felles komponent eller prop i `src/ui/` (eller domenemappen, f.eks. `src/quiz/`, `src/contacts/`), som `Page`, `BackLink`, `ButtonGroup bottom` og `ContactPickButton`.
+    3. Global regel i `app/globals.scss` når en Jøkul-standard skal være annerledes overalt.
+    4. Lokal stil bare når den er unik for siden, med kommentar om hvorfor den ikke kan være felles.
+
+    Når du retter noe, søk etter samme mønster i hele repoet og rett alle forekomster i samme commit. Finnes samme stil, markup eller logikk to steder, trekk den ut før du legger til en tredje.
+
 - Bare Jøkul: verdier i SCSS skal være Jøkul-tokens (også bredder, høyder og brytepunkter), og HTML-elementer Jøkul har komponenter for er forbudt. `pnpm lint` og hooken `.github/hooks/jokul-lint.mjs` håndhever det. Unntak krever disable-kommentar med begrunnelse, og brukeren skal spørres først.
 - Minst mulig friksjon: brukeren skal aldri skrive, velge eller huske noe enheten, nettleseren eller appen vet. Bruk skillen `lav-friksjon` (autofyll, import av kontakter og filer, standardverdier, URL-forhåndsutfylling, WCAG 2.2 AA). Alle skjemafelt må ha `autoComplete`; `off` krever begrunnelse. Se [docs/friksjon.md](docs/friksjon.md).
 - Aldri `IconButton`: bruk `Button` med `icon` og `aria-label` (oxlint `no-restricted-imports`).
