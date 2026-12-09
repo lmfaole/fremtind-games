@@ -3,14 +3,13 @@
 "use client";
 import { Button } from "@fremtind/jokul/button";
 import { Flex } from "@fremtind/jokul/flex";
+import { Logo } from "@fremtind/jokul/logo";
+import { Select } from "@fremtind/jokul/select";
 import { TextInput } from "@fremtind/jokul/text-input";
 import { Text, Title } from "@fremtind/jokul/typography";
-import { useEffect, useState } from "react";
-import { toDataURL, toString as toSvg } from "qrcode";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { colors, makeSvg, svgToPng } from "@/qr/make";
 import styles from "./page.module.scss";
-
-// Høy feilkorreksjon gjør at koden fortsatt leses om den er skitten eller delvis dekket.
-const options = { errorCorrectionLevel: "H", margin: 0 } as const;
 
 const download = (href: string, filename: string) => {
     const link = document.createElement("a");
@@ -21,33 +20,39 @@ const download = (href: string, filename: string) => {
 
 const QrPage = () => {
     const [text, setText] = useState("https://fremtind.games");
-    const [png, setPng] = useState<string>();
+    const [color, setColor] = useState<string>(colors[0].value);
 
+    // SVG-en bygges som streng, så Jøkuls Logo rendres skjult og innholdet leses ut av DOM-en.
+    const logoRef = useRef<HTMLDivElement>(null);
+    const [logo, setLogo] = useState<string>();
     useEffect(() => {
-        const value = text.trim();
-        if (!value) {
-            setPng(undefined);
-            return;
-        }
-        let cancelled = false;
-        toDataURL(value, { ...options, width: 1024 }).then(
-            (url) => !cancelled && setPng(url),
-            () => !cancelled && setPng(undefined),
-        );
-        return () => {
-            cancelled = true;
-        };
-    }, [text]);
+        const svg = logoRef.current?.querySelector("svg");
+        svg?.querySelector("title")?.remove();
+        setLogo(svg?.innerHTML);
+    }, []);
 
-    const downloadSvg = async () => {
-        const svg = await toSvg(text.trim(), { ...options, type: "svg" });
+    const value = text.trim();
+    const svg = useMemo(
+        () => (value && logo ? makeSvg(value, color, logo) : null),
+        [value, color, logo],
+    );
+
+    const downloadSvg = () => {
+        if (!svg) return;
         const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
         download(url, "qr.svg");
         URL.revokeObjectURL(url);
     };
 
+    const downloadPng = async () => {
+        if (svg) download(await svgToPng(svg), "qr.png");
+    };
+
     return (
         <main className={styles.page}>
+            <div hidden ref={logoRef}>
+                <Logo isSymbol centered />
+            </div>
             <Flex direction="column" gap="m">
                 <Text size="s">
                     <a href="/" className={styles.back}>
@@ -67,13 +72,23 @@ const QrPage = () => {
                     autoComplete="off"
                     onChange={(event) => setText(event.target.value)}
                 />
-                {png ? (
+                <Select
+                    label="Farge"
+                    width="100%"
+                    value={color}
+                    items={colors.map(({ value, label }) => ({ value, label }))}
+                    onChange={(event) => setColor(event.target.value)}
+                />
+                {svg ? (
                     <>
                         <div className={styles.preview}>
-                            <img src={png} alt={`QR-kode for ${text.trim()}`} />
+                            <img
+                                src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`}
+                                alt={`QR-kode for ${value}`}
+                            />
                         </div>
                         <Flex direction="column" alignItems="center" gap="8">
-                            <Button variant="primary" onClick={() => download(png, "qr.png")}>
+                            <Button variant="primary" onClick={downloadPng}>
                                 Last ned PNG
                             </Button>
                             <Button variant="ghost" onClick={downloadSvg}>
@@ -83,7 +98,7 @@ const QrPage = () => {
                     </>
                 ) : (
                     <Text subdued>
-                        {text.trim() ? "Teksten er for lang til en QR-kode." : "Skriv noe først."}
+                        {value ? "Teksten er for lang til en QR-kode." : "Skriv noe først."}
                     </Text>
                 )}
             </Flex>
