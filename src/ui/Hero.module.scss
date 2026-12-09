@@ -25,11 +25,8 @@
     padding: calc(var(--jkl-spacing-l) + env(safe-area-inset-top)) var(--jkl-spacing-l) 0;
 }
 
-.actions {
-    display: flex;
-    align-items: center;
-    gap: var(--jkl-spacing-m);
-    white-space: nowrap;
+.back {
+    align-self: flex-start;
 }
 
 .logo {

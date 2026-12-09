@@ -35,7 +35,7 @@ fremtind.games: statiske quizer (Next.js 16, `output: "export"`, React 19, Jøku
 | `src/analytics/`                   | Valgfri statistikk: `sendAnswer`, `fetchStats`, `QuestionStats`                                                                   |
 | `src/pwa/`                         | Service worker-registrering, oppdateringsmelding, installasjon og push-opt-in                                                     |
 | `scripts/build-sw.mjs`             | Genererer `out/sw.js` fra `sw.template.js` etter bygg (`postbuild`)                                                               |
-| `src/ui/Hero.tsx`                  | Header (symbollogo, `SiteMenu`, valgfri tilbake-`NavLink`), bannerbilde, tittel og tekst. Brukes av forsiden og quizens forside   |
+| `src/ui/Hero.tsx`                  | Header (symbollogo og `SiteMenu`), valgfri tilbake-`NavLink`, bannerbilde, tittel og tekst. Brukes av forsiden og quizens forside |
 | `src/ui/SiteMenu.tsx`              | Hamburgermeny (Jøkul `Menu`) med forside, quizer og verktøy fra registrene                                                        |
 | `src/brand.ts`                     | Temavalg i `localStorage`                                                                                                         |
 | `app/page.tsx`                     | Forside: `Hero` (bannerbilde), «Quizer» som `Card` og «Verktøy» som `LinkList`                                                    |

@@ -32,17 +32,15 @@ export const Hero = ({
             <a href="/" aria-label="Fremtind games, til forsiden" className={styles.logo}>
                 <Logo isSymbol centered={false} />
             </a>
-            <div className={styles.actions}>
-                {back && (
-                    <NavLink as="a" href={back.href} back>
-                        {back.label}
-                    </NavLink>
-                )}
-                <SiteMenu />
-            </div>
+            <SiteMenu />
         </header>
         <Image src={image} alt={imageAlt} className={styles.image} />
         <Flex direction="column" gap="m" className={styles.text}>
+            {back && (
+                <NavLink as="a" href={back.href} back className={styles.back}>
+                    {back.label}
+                </NavLink>
+            )}
             <Title as="h1" size="xl">
                 {title}
             </Title>
