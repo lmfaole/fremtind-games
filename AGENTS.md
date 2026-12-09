@@ -24,6 +24,7 @@ fremtind.games: statiske quizer (Next.js 16, `output: "export"`, React 19, Jøku
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | `src/quizzes/<slug>.ts`            | Én quiz: metadata, seksjoner, spørsmål, valgfri `opens`/`closes`                                                   |
 | `src/quizzes/index.ts`             | `quizzes` (rekkefølgen på forsiden) og `getQuiz(slug)`. Registrer her                                              |
+| `src/tools/index.ts`               | `tools` (verktøy på forsiden, under «Verktøy»). Registrer nye verktøy her                                          |
 | `src/quiz/types.ts`                | `Quiz`, `Question`-typene og `defineQuiz`                                                                          |
 | `src/quiz/answers.ts`              | `isCorrect`, `isAnswered`, `answerKeys`, `sectionOf`                                                               |
 | `src/quiz/status.ts`               | `quizStatus` (åpningstid) og datoformatering                                                                       |
@@ -35,7 +36,7 @@ fremtind.games: statiske quizer (Next.js 16, `output: "export"`, React 19, Jøku
 | `src/pwa/`                         | Service worker-registrering, oppdateringsmelding, installasjon og push-opt-in                                      |
 | `scripts/build-sw.mjs`             | Genererer `out/sw.js` fra `sw.template.js` etter bygg (`postbuild`)                                                |
 | `src/brand.ts`                     | Temavalg i `localStorage`                                                                                          |
-| `app/page.tsx`                     | Forside: liste over quizer som `Card`, med heldekkende bakgrunn                                                    |
+| `app/page.tsx`                     | Forside: seksjonene «Quizer» og «Verktøy» som `Card`, med heldekkende bakgrunn                                     |
 | `app/qr/page.tsx`                  | QR-generator: lenke eller tekst til PNG/SVG med Jøkul-logo i midten og tekstfargen fra temaet, lages i nettleseren |
 | `app/quizer/[slug]/`               | Layout med `generateStaticParams`, quizens forside, `lag`, `medlemmer`, `resultat`                                 |
 | `app/quizer/[slug]/(steg)/[step]/` | Server Component, genererer (slug, steg), videresender til `QuestionPage`                                          |

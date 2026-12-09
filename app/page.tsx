@@ -13,6 +13,7 @@ import { formatPoints } from "@/quiz/answers";
 import { readScore } from "@/quiz/score";
 import { formatQuizTime, type QuizStatus, quizStatus } from "@/quiz/status";
 import { quizzes } from "@/quizzes";
+import { tools } from "@/tools";
 import styles from "./page.module.scss";
 
 const Home = () => {
@@ -34,70 +35,101 @@ const Home = () => {
         <div className={styles.page} data-theme="dark">
             <main className={`${styles.bar} ${styles.main}`}>
                 <h1 className="jkl-sr-only">Fremtind games</h1>
-                <ul className={styles.list}>
-                    {quizzes.map((quiz) => {
-                        const score = scores[quiz.slug] ?? null;
-                        const status = statuses[quiz.slug];
-                        const hasWindow = quiz.opens !== undefined || quiz.closes !== undefined;
-                        // Fullført quiz viser alltid resultatet. Ellers kan bare en åpen quiz startes.
-                        const blocked = score === null && hasWindow && status !== "open";
-                        const href = `/quizer/${quiz.slug}/`;
+                <section aria-labelledby="quizer">
+                    <Title as="h2" size="l" id="quizer" className={styles.sectionTitle}>
+                        Quizer
+                    </Title>
+                    <ul className={styles.list}>
+                        {quizzes.map((quiz) => {
+                            const score = scores[quiz.slug] ?? null;
+                            const status = statuses[quiz.slug];
+                            const hasWindow = quiz.opens !== undefined || quiz.closes !== undefined;
+                            // Fullført quiz viser alltid resultatet. Ellers kan bare en åpen quiz startes.
+                            const blocked = score === null && hasWindow && status !== "open";
+                            const href = `/quizer/${quiz.slug}/`;
 
-                        const content = (
-                            <>
-                                <CardImage
-                                    src={quiz.image}
-                                    alt={quiz.imageAlt}
-                                    className={styles.image}
-                                />
-                                <Flex direction="column" gap="xs">
-                                    <Title as="h2" size="m">
-                                        {quiz.title}
-                                    </Title>
-                                    <Text size="s" subdued>
-                                        {quiz.questions.length} spørsmål
-                                    </Text>
-                                    {score !== null && (
-                                        <Text>
-                                            <strong>
-                                                {formatPoints(score)} av {quiz.questions.length}{" "}
-                                                poeng
-                                            </strong>
+                            const content = (
+                                <>
+                                    <CardImage
+                                        src={quiz.image}
+                                        alt={quiz.imageAlt}
+                                        className={styles.image}
+                                    />
+                                    <Flex direction="column" gap="xs">
+                                        <Title as="h3" size="m">
+                                            {quiz.title}
+                                        </Title>
+                                        <Text size="s" subdued>
+                                            {quiz.questions.length} spørsmål
                                         </Text>
-                                    )}
-                                    {blocked && status === "upcoming" && quiz.opens && (
-                                        <Text>
-                                            <strong>Åpner {formatQuizTime(quiz.opens)}</strong>
-                                        </Text>
-                                    )}
-                                    {blocked && status === "closed" && (
-                                        <Text>
-                                            <strong>Stengt</strong>
-                                        </Text>
-                                    )}
-                                </Flex>
-                            </>
-                        );
+                                        {score !== null && (
+                                            <Text>
+                                                <strong>
+                                                    {formatPoints(score)} av {quiz.questions.length}{" "}
+                                                    poeng
+                                                </strong>
+                                            </Text>
+                                        )}
+                                        {blocked && status === "upcoming" && quiz.opens && (
+                                            <Text>
+                                                <strong>Åpner {formatQuizTime(quiz.opens)}</strong>
+                                            </Text>
+                                        )}
+                                        {blocked && status === "closed" && (
+                                            <Text>
+                                                <strong>Stengt</strong>
+                                            </Text>
+                                        )}
+                                    </Flex>
+                                </>
+                            );
 
-                        return (
-                            <li key={quiz.slug}>
-                                {blocked ? (
-                                    <Card
-                                        padding="m"
-                                        className={`${styles.card} ${styles.disabled}`}
-                                        aria-disabled="true"
-                                    >
-                                        {content}
-                                    </Card>
-                                ) : (
-                                    <Card as="a" href={href} padding="m" className={styles.card}>
-                                        {content}
-                                    </Card>
-                                )}
+                            return (
+                                <li key={quiz.slug}>
+                                    {blocked ? (
+                                        <Card
+                                            padding="m"
+                                            className={`${styles.card} ${styles.disabled}`}
+                                            aria-disabled="true"
+                                        >
+                                            {content}
+                                        </Card>
+                                    ) : (
+                                        <Card
+                                            as="a"
+                                            href={href}
+                                            padding="m"
+                                            className={styles.card}
+                                        >
+                                            {content}
+                                        </Card>
+                                    )}
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </section>
+                <section aria-labelledby="verktoy">
+                    <Title as="h2" size="l" id="verktoy" className={styles.sectionTitle}>
+                        Verktøy
+                    </Title>
+                    <ul className={styles.list}>
+                        {tools.map((tool) => (
+                            <li key={tool.slug}>
+                                <Card as="a" href={tool.href} padding="m" className={styles.card}>
+                                    <Flex direction="column" gap="xs">
+                                        <Title as="h3" size="m">
+                                            {tool.title}
+                                        </Title>
+                                        <Text size="s" subdued>
+                                            {tool.description}
+                                        </Text>
+                                    </Flex>
+                                </Card>
                             </li>
-                        );
-                    })}
-                </ul>
+                        ))}
+                    </ul>
+                </section>
             </main>
             <footer className={styles.footer}>
                 <Flex
@@ -120,10 +152,6 @@ const Home = () => {
                     <Text size="s" subdued>
                         <a href="/personvern/" className={styles.link}>
                             Personvern
-                        </a>
-                        {" · "}
-                        <a href="/qr/" className={styles.link}>
-                            QR-generator
                         </a>
                     </Text>
                 </Flex>

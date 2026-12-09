@@ -50,6 +50,12 @@
     padding-bottom: var(--jkl-spacing-xl);
 }
 
+// Tittelen ligger utenfor et kort, så den får eksplisitt hvit farge (se docs/arkitektur.md).
+.sectionTitle {
+    margin: 0 0 var(--jkl-spacing-m);
+    color: #fff;
+}
+
 .list {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
