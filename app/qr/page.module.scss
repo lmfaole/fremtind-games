@@ -1,6 +1,7 @@
+@use "@fremtind/jokul/styles/jkl";
+
 // Forhåndsvisningen har alltid lyst tema (data-theme), så koden får lys bakgrunn og skannes også i mørkt tema.
 .preview {
-    align-self: center;
     box-sizing: border-box;
     width: 100%;
     max-width: calc(var(--jkl-breakpoint-medium) / 2);
@@ -12,4 +13,13 @@
 // Jøkuls Image legger bildet absolutt i en boks, så boksen trenger egne mål.
 .qr {
     aspect-ratio: 1;
+}
+
+// Fullbredde på mobil som andre knapper, naturlig bredde fra medium.
+.download {
+    width: 100%;
+
+    @include jkl.from-medium-device {
+        width: auto;
+    }
 }

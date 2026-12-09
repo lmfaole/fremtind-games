@@ -1,4 +1,6 @@
-// Samme bredde og innrykk som headeren og bannerteksten, så alle sider deler venstrekant.
+@use "@fremtind/jokul/styles/jkl";
+
+// Samme bredde og innrykk som headeren. Smale sider midtstilles innenfor, to-kolonnesider fyller bredden.
 .page {
     box-sizing: border-box;
     flex: 1;
@@ -20,4 +22,33 @@
 
 .narrow {
     max-width: var(--jkl-breakpoint-medium);
+    margin-inline: auto;
+}
+
+.columns {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--jkl-spacing-xl);
+
+    @include jkl.from-medium-device {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: start;
+    }
+}
+
+// Kolonnene stables på mobil og skal ikke strekkes, ellers havner sidekolonnen langt ned.
+.columns > .column {
+    flex: none;
+}
+
+// Sidekolonnen (f.eks. forhåndsvisning) blir stående synlig og midtstilt mens skjemaet ved siden
+// av rulles.
+.aside {
+    @include jkl.from-medium-device {
+        align-items: center;
+        position: sticky;
+        top: var(--jkl-spacing-l);
+    }
 }

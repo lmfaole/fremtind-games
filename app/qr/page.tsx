@@ -1,10 +1,13 @@
 // Jøkul 6.3.0 har ingen "use client"-direktiver, så komponentene kan ikke
 // rendres i en Server Component.
 "use client";
+import { Button } from "@fremtind/jokul/button";
 import { FileInput } from "@fremtind/jokul/file-input";
 import { Flex } from "@fremtind/jokul/flex";
+import { ChevronDownIcon } from "@fremtind/jokul/icon";
 import { Image } from "@fremtind/jokul/image";
 import { Logo } from "@fremtind/jokul/logo";
+import { Menu, MenuItem } from "@fremtind/jokul/menu";
 import { ErrorMessage, SuccessMessage } from "@fremtind/jokul/message";
 import { Select } from "@fremtind/jokul/select";
 import { TextInput } from "@fremtind/jokul/text-input";
@@ -15,7 +18,6 @@ import { pickContacts } from "@/contacts/picker";
 import { type Contact, parseVcards } from "@/contacts/vcard";
 import { makeSvg, svgToPng } from "@/qr/make";
 import { quizUrl, SITE_URL, vcardPayload, type WifiSecurity, wifiPayload } from "@/qr/payload";
-import { ButtonGroup } from "@/quiz/ButtonGroup";
 import { quizzes } from "@/quizzes";
 import { BackLink } from "@/ui/BackLink";
 import { Page } from "@/ui/Page";
@@ -137,8 +139,38 @@ const QrPage = () => {
         if (svg) download(await svgToPng(svg), "qr.png");
     };
 
+    const preview = svg ? (
+        <>
+            <div className={styles.preview} data-theme="light">
+                <Image
+                    className={styles.qr}
+                    src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`}
+                    alt={`QR-kode (${types.find((option) => option.value === type)?.label})`}
+                />
+            </div>
+            <Menu
+                triggerElement={
+                    <Button
+                        variant="primary"
+                        icon={<ChevronDownIcon />}
+                        iconPosition="right"
+                        className={styles.download}
+                    >
+                        Last ned
+                    </Button>
+                }
+                initialPlacement="bottom"
+            >
+                <MenuItem onClick={downloadPng}>PNG (bilde)</MenuItem>
+                <MenuItem onClick={downloadSvg}>SVG (vektor, for trykk)</MenuItem>
+            </Menu>
+        </>
+    ) : (
+        <Text subdued>{value ? "Teksten er for lang til en QR-kode." : "Skriv noe først."}</Text>
+    );
+
     return (
-        <Page>
+        <Page aside={preview}>
             <div hidden ref={logoRef} data-theme="light">
                 <Logo isSymbol centered />
             </div>
@@ -252,33 +284,6 @@ const QrPage = () => {
                             onChange={(event) => setOrganization(event.target.value)}
                         />
                     </>
-                )}
-                {svg ? (
-                    <>
-                        <div className={styles.preview} data-theme="light">
-                            <Image
-                                className={styles.qr}
-                                src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`}
-                                alt={`QR-kode (${types.find((option) => option.value === type)?.label})`}
-                            />
-                        </div>
-                        <ButtonGroup
-                            mainAction={{
-                                type: "button",
-                                children: "Last ned PNG",
-                                onClick: downloadPng,
-                            }}
-                            secondaryAction={{
-                                type: "button",
-                                children: "Last ned SVG",
-                                onClick: downloadSvg,
-                            }}
-                        />
-                    </>
-                ) : (
-                    <Text subdued>
-                        {value ? "Teksten er for lang til en QR-kode." : "Skriv noe først."}
-                    </Text>
                 )}
             </Flex>
         </Page>
