@@ -1,6 +1,6 @@
 # Deploy
 
-`.github/workflows/deploy.yml` bygger og publiserer `out/` til GitHub Pages ved push til `main` (etter `pnpm verify`). Pull requests og andre branches kjører `.github/workflows/ci.yml`, se [CONTRIBUTING.md](../CONTRIBUTING.md#hva-ci-sjekker).
+`.github/workflows/deploy.yml` bygger og publiserer `out/` til GitHub Pages ved push til `main` (etter `pnpm verify`, og `pnpm a11y` etter bygget). Pull requests og andre branches kjører `.github/workflows/ci.yml`, se [CONTRIBUTING.md](../CONTRIBUTING.md#hva-ci-sjekker).
 
 Engangsoppsett i repoet:
 

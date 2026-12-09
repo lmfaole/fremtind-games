@@ -5,5 +5,7 @@ packages:
 allowBuilds:
     "@parcel/watcher": false
     core-js: false
+    # pnpm a11y bruker systemets Chrome (CHROME_PATH), så puppeteer trenger ikke laste ned egen.
+    puppeteer: false
     esbuild: true
     workerd: true

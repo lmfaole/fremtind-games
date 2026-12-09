@@ -31,6 +31,8 @@ jobs:
                   NEXT_PUBLIC_API_URL: https://api.fremtind.games
                   # Offentlig, skrivebeskyttet prosjekttoken. Trygt i klientkode.
                   NEXT_PUBLIC_POSTHOG_TOKEN: phc_tmXRaeuJPXnu2Qy3w9mVYHVJwzjnRAzB7s9mB92c3iMQ
+            # Universell utforming: pa11y mot de bygde sidene (se docs/friksjon.md).
+            - run: pnpm a11y
             - uses: actions/configure-pages@v6
             - uses: actions/upload-pages-artifact@v5
               with:

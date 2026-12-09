@@ -14,7 +14,8 @@ fremtind.games: statiske quizer (Next.js 16, `output: "export"`, React 19, Jøku
 | `pnpm dev`                        | Utviklingsserver (localhost:3000)                                                |
 | `pnpm verify`                     | Typesjekk + `format:check` + `lint` + `check` + `test`. **Kjør før hver commit** |
 | `pnpm format`                     | Formater med Prettier                                                            |
-| `pnpm lint`                       | Bare Jøkul-tokens i SCSS og Jøkul-komponenter i TSX                              |
+| `pnpm lint`                       | Bare Jøkul-tokens i SCSS og Jøkul-komponenter i TSX, jsx-a11y og autofyll        |
+| `pnpm a11y`                       | pa11y (WCAG 2 AA) mot `out/`. Krever `pnpm build`. Kjøres i CI og før deploy     |
 | `pnpm check`                      | Valider alle quizer i `src/quizzes/`                                             |
 | `pnpm test`                       | Test `quizStatus` og poengberegning. Inngår i `pnpm verify`                      |
 | `pnpm build`                      | Statisk eksport til `out/` (CI kjører også denne)                                |
@@ -45,11 +46,12 @@ fremtind.games: statiske quizer (Next.js 16, `output: "export"`, React 19, Jøku
 | `app/quiz/…`                                                              | Gamle URL-er: tynne sider som omdirigerer til `/quizer/norge-sverige-1/…`                                                         |
 | `app/globals.scss`                                                        | Globale stiler og overstyringer av Jøkul                                                                                          |
 | `scripts/stylelint-jokul-tokens.mjs`, `scripts/oxlint-jokul-elements.mjs` | Lintreglene bak `pnpm lint` (se `docs/jokul.md`)                                                                                  |
+| `scripts/oxlint-friksjon.mjs`, `scripts/a11y.mjs`                         | `friksjon/autocomplete` og `pnpm a11y` (se `docs/friksjon.md`)                                                                    |
 | `scripts/check-questions.ts`                                              | Validering bak `pnpm check`                                                                                                       |
 | `scripts/copy-fonts.mjs`                                                  | Kopierer Jøkul-fonter til `public/fonts` (kjøres av `predev`/`prebuild`)                                                          |
 | `.github/workflows/`                                                      | `ci.yml` (verify + build) og `deploy.yml` (GitHub Pages fra `main`)                                                               |
 | `.github/hooks/`                                                          | Copilot CLI-hooks: minner om reglene ved start og krever Jøkul-undersøkelse før UI-endringer                                      |
-| `docs/`                                                                   | Arkitektur, Jøkul-fallgruver, deploy                                                                                              |
+| `docs/`                                                                   | Arkitektur, Jøkul-fallgruver, deploy, friksjon og UU                                                                              |
 
 Import-alias: `@/*` peker til `src/*`.
 
@@ -86,10 +88,11 @@ Detaljer og begrunnelser: [docs/jokul.md](docs/jokul.md) og [docs/arkitektur.md]
 - Ikke lag pull request uten at brukeren ber om det.
 - Små, logiske commits, én endring per commit.
 - Endres oppførsel, ruter eller kommandoer: oppdater [README.md](README.md) (og relevant fil i `docs/`) i samme commit.
-- Kjør `pnpm verify` før commit, og `pnpm build` ved endringer i `app/`, `src/` eller konfigurasjon.
+- Kjør `pnpm verify` før commit, og `pnpm build` og `pnpm a11y` ved endringer i `app/`, `src/` eller konfigurasjon.
 - Undersøk Jøkul først: før hver oppgave, sjekk hva Jøkul allerede tilbyr (komponenter, ikoner, logo, tokens, hooks, utilities i `node_modules/@fremtind/jokul/build/es`, og `docs/jokul.md`). Bruk det som finnes i stedet for å lage eget eller kopiere markup. Lag egen løsning bare når Jøkul ikke dekker behovet, og begrunn det.
 - Spør underveis: still så mange spørsmål som trengs (med `ask_user`, ett om gangen) i planlegging, implementering og ferdigstilling. Ikke gjett ved uklare krav, designvalg eller avveininger, og bekreft før du avviker fra Jøkul eller velger bibliotek.
 - Bare Jøkul: verdier i SCSS skal være Jøkul-tokens (også bredder, høyder og brytepunkter), og HTML-elementer Jøkul har komponenter for er forbudt. `pnpm lint` og hooken `.github/hooks/jokul-lint.mjs` håndhever det. Unntak krever disable-kommentar med begrunnelse, og brukeren skal spørres først.
+- Minst mulig friksjon: brukeren skal aldri skrive, velge eller huske noe enheten, nettleseren eller appen vet. Bruk skillen `lav-friksjon` (autofyll, import av kontakter og filer, standardverdier, URL-forhåndsutfylling, WCAG 2.2 AA). Alle skjemafelt må ha `autoComplete`; `off` krever begrunnelse. Se [docs/friksjon.md](docs/friksjon.md).
 - Aldri `IconButton`: bruk `Button` med `icon` og `aria-label` (oxlint `no-restricted-imports`).
 - Temaet (lyst/mørkt) følger systeminnstillingen. Ikke sett `data-theme` på sider; bare QR-forhåndsvisningen tvinger lyst.
 - Designskills: ved designarbeid (ny eller endret UI, layout, typografi, farger, animasjon) bruker du skillen `impeccable` (og `frontend-design` som støtte) i `.github/skills/`. Jøkul har alltid forrang: fonter, farger, avstander og komponenter kommer fra Jøkul-tokens, ikke fra skillenes estetiske forslag. En detektor-hook (`.github/hooks/impeccable.json`) kjører etter hver endring i UI-filer. Avvik som skyldes Jøkul legges i `.impeccable/config.json` med begrunnelse i stedet for å «fikses».

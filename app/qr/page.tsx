@@ -113,7 +113,7 @@ const QrPage = () => {
                     <TextInput
                         label="Lenke eller tekst"
                         value={text}
-                        autoComplete="off"
+                        autoComplete="url"
                         onChange={(event) => setText(event.target.value)}
                     />
                 )}
@@ -131,7 +131,8 @@ const QrPage = () => {
                         <TextInput
                             label="Nettverksnavn"
                             value={ssid}
-                            autoComplete="off"
+                            name="ssid"
+                            autoComplete="on"
                             onChange={(event) => setSsid(event.target.value)}
                         />
                         <Select
@@ -145,6 +146,7 @@ const QrPage = () => {
                             <TextInput
                                 label="Passord"
                                 value={password}
+                                // oxlint-disable-next-line friksjon/autocomplete -- Wi-Fi-passordet er ikke en innlogging. Passordbehandlere ville fylt inn feil passord.
                                 autoComplete="off"
                                 onChange={(event) => setPassword(event.target.value)}
                             />
@@ -156,27 +158,27 @@ const QrPage = () => {
                         <TextInput
                             label="Navn"
                             value={name}
-                            autoComplete="off"
+                            autoComplete="name"
                             onChange={(event) => setName(event.target.value)}
                         />
                         <TextInput
                             label="Telefon"
                             type="tel"
                             value={phone}
-                            autoComplete="off"
+                            autoComplete="tel"
                             onChange={(event) => setPhone(event.target.value)}
                         />
                         <TextInput
                             label="E-post"
                             type="email"
                             value={email}
-                            autoComplete="off"
+                            autoComplete="email"
                             onChange={(event) => setEmail(event.target.value)}
                         />
                         <TextInput
                             label="Organisasjon"
                             value={organization}
-                            autoComplete="off"
+                            autoComplete="organization"
                             onChange={(event) => setOrganization(event.target.value)}
                         />
                     </>

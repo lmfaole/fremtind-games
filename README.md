@@ -41,7 +41,8 @@ Settes `NEXT_PUBLIC_API_URL` ved bygg (se `.env.example`), sendes anonyme svar t
 | `pnpm typecheck`    | Typesjekk uten å bygge                                                                            |
 | `pnpm format`       | Formater alle filer med Prettier                                                                  |
 | `pnpm format:check` | Sjekk formatering uten å endre filer                                                              |
-| `pnpm lint`         | Krever Jøkul-tokens i SCSS og Jøkul-komponenter i TSX (se `docs/jokul.md`)                        |
+| `pnpm lint`         | Krever Jøkul-tokens i SCSS, Jøkul-komponenter, jsx-a11y og autofyll i TSX (se `docs/jokul.md`)    |
+| `pnpm a11y`         | pa11y (WCAG 2 AA) mot de bygde sidene i `out/`. Krever `pnpm build` (se `docs/friksjon.md`)       |
 | `pnpm check`        | Validerer alle quizer i `src/quizzes/`                                                            |
 | `pnpm test`         | Tester `quizStatus` (åpningstid) og poengberegningen (`pointsFor`)                                |
 | `pnpm verify`       | Typesjekk, formatsjekk, lint, spørsmålssjekk, `pnpm test` og Worker-tester. Kjør før du committer |

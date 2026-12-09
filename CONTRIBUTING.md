@@ -163,8 +163,9 @@ sections: [
 1. `pnpm install --frozen-lockfile`
 2. `pnpm verify`: `pnpm typecheck`, `pnpm format:check`, `pnpm lint`, `pnpm check`, `pnpm test` og Worker-sjekkene
 3. `pnpm build`
+4. `pnpm a11y`: pa11y mot de bygde sidene (se [docs/friksjon.md](docs/friksjon.md))
 
-Det samme kjøres før deploy til GitHub Pages ved push til `main` (`.github/workflows/deploy.yml`, se [docs/deploy.md](docs/deploy.md)). Går CI rødt lokalt først, er `pnpm verify` og `pnpm build` nok til å gjenskape feilen. Rare byggefeil løses ofte med `rm -rf .next out`, se [docs/jokul.md](docs/jokul.md).
+Det samme kjøres før deploy til GitHub Pages ved push til `main` (`.github/workflows/deploy.yml`, se [docs/deploy.md](docs/deploy.md)). Går CI rødt lokalt først, er `pnpm verify`, `pnpm build` og `pnpm a11y` nok til å gjenskape feilen. Rare byggefeil løses ofte med `rm -rf .next out`, se [docs/jokul.md](docs/jokul.md).
 
 ## Foreslå et spørsmål uten å kode
 

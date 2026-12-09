@@ -157,6 +157,7 @@ export const QuestionPage = ({ slug, index }: { slug: string; index: number }) =
                             <TextInput
                                 label={question.label}
                                 value={single}
+                                // oxlint-disable-next-line friksjon/autocomplete -- Quizsvar: autofyll ville foreslått tidligere svar og røpet dem for andre på samme enhet.
                                 autoComplete="off"
                                 onChange={(event) => selectSingle(event.target.value)}
                             />
@@ -167,6 +168,7 @@ export const QuestionPage = ({ slug, index }: { slug: string; index: number }) =
                                 value={single}
                                 min={question.min}
                                 max={question.max}
+                                // oxlint-disable-next-line friksjon/autocomplete -- Quizsvar: autofyll ville foreslått tidligere svar og røpet dem for andre på samme enhet.
                                 autoComplete="off"
                                 onChange={(event) => selectSingle(event.target.value)}
                             />

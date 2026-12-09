@@ -5,6 +5,7 @@ const context = [
     "2. Spør underveis: bruk ask_user, ett spørsmål om gangen, i planlegging, implementering og ferdigstilling. Ikke gjett ved uklare krav eller designvalg.",
     "3. Designskills: ved designarbeid, bruk skillen impeccable (audit, critique, polish, layout, typeset m.fl.) og frontend-design som støtte, men Jøkul har forrang. Ikke finn på fonter, farger eller avstander utenfor Jøkul-tokens. Etter UI-endringer rapporterer en detektor-hook funn: rett opp det som ikke skyldes Jøkul, og spør brukeren om resten.",
     "4. Bare Jøkul: SCSS-verdier må være Jøkul-tokens (også bredder og brytepunkter, via jkl-mixins), og HTML-elementer Jøkul har komponenter for er forbudt. pnpm lint håndhever det, og en hook linter filene du endrer.",
+    "5. Minst mulig friksjon og inkludering: brukeren skal aldri skrive, velge eller huske noe enheten, nettleseren eller appen allerede vet. Bruk skillen lav-friksjon ved UI-arbeid: autofyll, import (kontakter, filer), standardverdier, forhåndsutfylling via URL, WCAG 2.2 AA. Spør før noe lagres varig. Se docs/friksjon.md.",
     "Endringer i .tsx/.scss under app/ og src/ blokkeres til Jøkul er undersøkt i sesjonen.",
 ].join("\n");
 

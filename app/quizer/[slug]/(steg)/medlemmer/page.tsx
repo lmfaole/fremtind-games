@@ -53,7 +53,8 @@ const MembersPageForm = () => {
                         key={index}
                         label={`Person ${index + 1}`}
                         value={member}
-                        autoComplete="off"
+                        name="medlem"
+                        autoComplete="on"
                         onChange={(event) => update(index, event.target.value)}
                     />
                 ))}

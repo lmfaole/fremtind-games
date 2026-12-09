@@ -50,7 +50,9 @@ const TeamPageForm = () => {
                 <TextInput
                     label="Lagnavn"
                     value={name}
-                    autoComplete="off"
+                    // Nettleseren foreslår lagnavn brukt før, uten at vi lagrer noe.
+                    name="lagnavn"
+                    autoComplete="on"
                     errorLabel={error}
                     onChange={(event) => {
                         setName(event.target.value);

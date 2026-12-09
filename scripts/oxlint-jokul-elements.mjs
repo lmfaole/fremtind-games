@@ -4,7 +4,7 @@
 
 const components = {
     a: "Link (@fremtind/jokul/link), NavLink (/nav-link) eller LinkList (/link-list)",
-    button: "Button (@fremtind/jokul/button) eller IconButton (/icon-button)",
+    button: "Button (@fremtind/jokul/button), med icon og aria-label for ikonknapper",
     input: "TextInput, NumberInput, Checkbox, RadioButton, DateInput, FileInput eller ToggleSwitch",
     select: "Select (@fremtind/jokul/select)",
     textarea: "TextArea (@fremtind/jokul/text-area)",

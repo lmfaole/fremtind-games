@@ -17,6 +17,7 @@
         "lint": "stylelint \"**/*.scss\" && oxlint --deny-warnings app src",
         "check": "node --experimental-strip-types scripts/check-questions.ts",
         "test": "node --experimental-strip-types scripts/test-quiz-status.ts && node --experimental-strip-types scripts/test-scoring.ts && node --experimental-strip-types scripts/test-qr-payload.ts",
+        "a11y": "node scripts/a11y.mjs",
         "verify": "pnpm typecheck && pnpm format:check && pnpm lint && pnpm check && pnpm test && pnpm worker:verify",
         "worker:verify": "pnpm --filter fremtind-games-worker typecheck && pnpm --filter fremtind-games-worker test"
     },
@@ -34,6 +35,7 @@
         "@types/react": "^19.1.0",
         "@types/react-dom": "^19.1.0",
         "oxlint": "^1.97.0",
+        "pa11y-ci": "^5.0.0",
         "postcss-scss": "^4.0.9",
         "postcss-value-parser": "^4.2.0",
         "prettier": "^3.10.1",

@@ -1,5 +1,6 @@
 "use client";
 import { Flex } from "@fremtind/jokul/flex";
+import { Loader } from "@fremtind/jokul/loader";
 import { Text, Title } from "@fremtind/jokul/typography";
 import { useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useState } from "react";
@@ -38,9 +39,8 @@ export const QuizGate = ({ children }: { children: ReactNode }) => {
 
     if (access === "checking") {
         return (
-            <Text size="s" subdued role="status">
-                Laster …
-            </Text>
+            // Forsinkelsen hindrer blink når sjekken går raskt, som den nesten alltid gjør.
+            <Loader textDescription="Laster" variant="small" delay={300} />
         );
     }
 
