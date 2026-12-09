@@ -3,7 +3,9 @@
 "use client";
 import { Card, CardImage } from "@fremtind/jokul/card";
 import { Flex } from "@fremtind/jokul/flex";
+import { Link } from "@fremtind/jokul/link";
 import { LinkList, LinkListLink } from "@fremtind/jokul/link-list";
+import { ListItem, UnorderedList } from "@fremtind/jokul/list";
 import { Select } from "@fremtind/jokul/select";
 import { Text, Title } from "@fremtind/jokul/typography";
 import { useEffect, useState } from "react";
@@ -41,7 +43,7 @@ const Home = () => {
                     <Title as="h2" size="l" id="quizer" className={styles.sectionTitle}>
                         Quizer
                     </Title>
-                    <ul className={styles.list}>
+                    <UnorderedList className={styles.list}>
                         {quizzes.map((quiz) => {
                             const score = scores[quiz.slug] ?? null;
                             const status = statuses[quiz.slug];
@@ -87,7 +89,7 @@ const Home = () => {
                             );
 
                             return (
-                                <li key={quiz.slug}>
+                                <ListItem key={quiz.slug} className={styles.item}>
                                     {blocked ? (
                                         <Card
                                             padding="m"
@@ -106,10 +108,10 @@ const Home = () => {
                                             {content}
                                         </Card>
                                     )}
-                                </li>
+                                </ListItem>
                             );
                         })}
-                    </ul>
+                    </UnorderedList>
                 </section>
                 <LinkList label="Verktøy">
                     {tools.map((tool) => (
@@ -136,9 +138,7 @@ const Home = () => {
                         }}
                     />
                     <Text size="s" subdued>
-                        <a href="/personvern/" className={styles.link}>
-                            Personvern
-                        </a>
+                        <Link href="/personvern/">Personvern</Link>
                     </Text>
                 </Flex>
             </footer>

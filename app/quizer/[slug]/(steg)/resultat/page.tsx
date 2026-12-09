@@ -1,6 +1,7 @@
 "use client";
 import { Accordion, ExpandablePanel } from "@fremtind/jokul/expander";
 import { Flex } from "@fremtind/jokul/flex";
+import { ListItem, OrderedList } from "@fremtind/jokul/list";
 import { Text, Title } from "@fremtind/jokul/typography";
 import { useEffect, useState } from "react";
 import { fetchStats, track, type Stats } from "@/analytics";
@@ -64,9 +65,9 @@ const ResultPage = () => {
                                 {section.title}: {formatPoints(points)} av {inSection.length} poeng
                             </ExpandablePanel.Header>
                             <ExpandablePanel.Content>
-                                <Flex as="ol" direction="column" gap="m">
+                                <OrderedList className={styles.answers}>
                                     {inSection.map((question) => (
-                                        <li key={question.id}>
+                                        <ListItem key={question.id}>
                                             <Text subdued>{question.question}</Text>
                                             <Text>
                                                 Ditt svar:{" "}
@@ -88,9 +89,9 @@ const ResultPage = () => {
                                                 value={answers[question.id] ?? []}
                                                 stats={stats?.[question.id]}
                                             />
-                                        </li>
+                                        </ListItem>
                                     ))}
-                                </Flex>
+                                </OrderedList>
                             </ExpandablePanel.Content>
                         </ExpandablePanel>
                     );

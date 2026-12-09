@@ -1,7 +1,7 @@
 .form,
 .header {
     width: 100%;
-    max-width: 30rem;
+    max-width: var(--jkl-breakpoint-medium);
 }
 
 // Skjemaet fyller resten av skjermen, og navigasjonsknappene skyves ned til bunnen.

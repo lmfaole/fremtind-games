@@ -18,7 +18,7 @@ pnpm dev
 
 1. Jobb mot `main`, som er produksjon og deployes ved push (se [docs/deploy.md](docs/deploy.md)). Kjør `pnpm verify` og `pnpm build` først.
 2. Gjør endringen i små, logiske commits med norske meldinger.
-3. Kjør `pnpm verify` (typesjekk, formatsjekk, quizsjekk og tester). Har du endret noe i `app/`, `src/` eller konfigurasjon, kjør også `pnpm build`.
+3. Kjør `pnpm verify` (typesjekk, formatsjekk, lint, quizsjekk og tester). Har du endret noe i `app/`, `src/` eller konfigurasjon, kjør også `pnpm build`.
 4. Endrer du oppførsel, ruter eller kommandoer, oppdater [README.md](README.md) og relevant fil i [docs/](docs/).
 5. Åpne en pull request mot `main`. Malen i `.github/pull_request_template.md` fylles ut automatisk. Legg ved skjermbilde hvis UI er endret.
 
@@ -160,7 +160,7 @@ sections: [
 `.github/workflows/ci.yml` kjører på pull requests og på alle branches unntatt `main`:
 
 1. `pnpm install --frozen-lockfile`
-2. `pnpm verify`: `pnpm typecheck`, `pnpm format:check`, `pnpm check`, `pnpm test` og Worker-sjekkene
+2. `pnpm verify`: `pnpm typecheck`, `pnpm format:check`, `pnpm lint`, `pnpm check`, `pnpm test` og Worker-sjekkene
 3. `pnpm build`
 
 Det samme kjøres før deploy til GitHub Pages ved push til `main` (`.github/workflows/deploy.yml`, se [docs/deploy.md](docs/deploy.md)). Går CI rødt lokalt først, er `pnpm verify` og `pnpm build` nok til å gjenskape feilen. Rare byggefeil løses ofte med `rm -rf .next out`, se [docs/jokul.md](docs/jokul.md).

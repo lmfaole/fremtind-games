@@ -1,27 +1,26 @@
 .page {
     box-sizing: border-box;
-    max-width: 30rem;
+    max-width: var(--jkl-breakpoint-medium);
     margin: 0 auto;
     padding: var(--jkl-spacing-l);
 }
 
-// Hvit bakgrunn og stille sone rundt koden gjør at den skannes selv i mørkt tema.
+// Forhåndsvisningen har alltid lyst tema (data-theme), så koden får lys bakgrunn og skannes også i mørkt tema.
 .preview {
     align-self: center;
     box-sizing: border-box;
     width: 100%;
-    max-width: 20rem;
+    max-width: calc(var(--jkl-breakpoint-medium) / 2);
     padding: 0;
-    background-color: #fff;
-    border-radius: 0.5rem;
+    background-color: var(--jkl-color-background-page);
+    border-radius: var(--jkl-border-radius-s);
 }
 
-.preview img {
-    display: block;
-    width: 100%;
-    height: auto;
+// Jøkuls Image legger bildet absolutt i en boks, så boksen trenger egne mål.
+.qr {
+    aspect-ratio: 1;
 }
 
 .back {
-    color: inherit;
+    align-self: flex-start;
 }

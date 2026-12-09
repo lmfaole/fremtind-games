@@ -1,4 +1,5 @@
 "use client";
+import { ListItem, UnorderedList } from "@fremtind/jokul/list";
 import { Text } from "@fremtind/jokul/typography";
 import { answerKeys, correctValue } from "@/quiz/answers";
 import type { Question } from "@/quiz/types";
@@ -51,7 +52,7 @@ export const QuestionStats = ({ question, value, stats }: Props) => {
 
     return (
         <div className={styles.stats}>
-            <ul className={styles.list} aria-label="Slik svarte andre">
+            <UnorderedList className={styles.list} aria-label="Slik svarte andre">
                 {question.options.map((option) => {
                     const share = percent(counts[option], total);
                     const tags = [correct.has(option) && "riktig", mine.has(option) && "ditt svar"]
@@ -59,7 +60,7 @@ export const QuestionStats = ({ question, value, stats }: Props) => {
                         .join(", ");
 
                     return (
-                        <li key={option} className={styles.row}>
+                        <ListItem key={option} className={styles.row}>
                             <Text size="s" className={styles.label}>
                                 {option}
                                 {tags && <span className={styles.tags}> ({tags})</span>}
@@ -70,10 +71,10 @@ export const QuestionStats = ({ question, value, stats }: Props) => {
                             <span className={styles.track} aria-hidden="true">
                                 <span className={styles.fill} style={{ inlineSize: `${share}%` }} />
                             </span>
-                        </li>
+                        </ListItem>
                     );
                 })}
-            </ul>
+            </UnorderedList>
             {footer}
         </div>
     );

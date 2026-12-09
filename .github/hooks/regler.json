@@ -14,6 +14,14 @@
                 "bash": "node .github/hooks/jokul-forst.mjs",
                 "timeoutSec": 10
             }
+        ],
+        "postToolUse": [
+            {
+                "type": "command",
+                "matcher": "edit|create|apply_patch",
+                "bash": "node .github/hooks/jokul-lint.mjs",
+                "timeoutSec": 30
+            }
         ]
     }
 }

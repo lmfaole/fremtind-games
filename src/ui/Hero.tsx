@@ -29,6 +29,7 @@ export const Hero = ({
 }) => (
     <section className={styles.hero}>
         <header className={styles.header}>
+            {/* oxlint-disable-next-line fremtind/jokul-elements -- Jøkul har ingen logolenke: NavLink legger til pil og Link understrek. */}
             <a href="/" aria-label="Fremtind games, til forsiden" className={styles.logo}>
                 <Logo isSymbol centered={false} />
             </a>

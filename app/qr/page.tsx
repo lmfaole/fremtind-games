@@ -3,7 +3,9 @@
 "use client";
 import { Button } from "@fremtind/jokul/button";
 import { Flex } from "@fremtind/jokul/flex";
+import { Image } from "@fremtind/jokul/image";
 import { Logo } from "@fremtind/jokul/logo";
+import { NavLink } from "@fremtind/jokul/nav-link";
 import { Select } from "@fremtind/jokul/select";
 import { TextInput } from "@fremtind/jokul/text-input";
 import { Text, Title } from "@fremtind/jokul/typography";
@@ -88,11 +90,9 @@ const QrPage = () => {
                 <Logo isSymbol centered />
             </div>
             <Flex direction="column" gap="m">
-                <Text size="s">
-                    <a href="/" className={styles.back}>
-                        ← Til forsiden
-                    </a>
-                </Text>
+                <NavLink as="a" href="/" back className={styles.back}>
+                    Til forsiden
+                </NavLink>
                 <Title as="h1" size="l">
                     QR-generator
                 </Title>
@@ -183,8 +183,9 @@ const QrPage = () => {
                 )}
                 {svg ? (
                     <>
-                        <div className={styles.preview}>
-                            <img
+                        <div className={styles.preview} data-theme="light">
+                            <Image
+                                className={styles.qr}
                                 src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`}
                                 alt={`QR-kode (${types.find((option) => option.value === type)?.label})`}
                             />

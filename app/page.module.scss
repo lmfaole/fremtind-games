@@ -8,13 +8,13 @@
 }
 
 .footer {
-    border-top: 1px solid var(--jkl-color-border-subdued);
+    border-top: var(--jkl-border-width-1) solid var(--jkl-color-border-subdued);
 }
 
 .bar {
     box-sizing: border-box;
     width: 100%;
-    max-width: 64rem;
+    max-width: var(--jkl-breakpoint-large);
     margin: 0 auto;
     padding: var(--jkl-spacing-m) var(--jkl-spacing-l);
 }
@@ -35,9 +35,15 @@
 
 .list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(calc(var(--jkl-breakpoint-medium) / 2), 1fr));
     gap: var(--jkl-spacing-m);
     margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+// Jøkul-listen har punkttegn og innrykk. Kortene står i et rutenett uten dem.
+.item {
     padding: 0;
     list-style: none;
 }
@@ -58,12 +64,8 @@
     padding-bottom: var(--jkl-spacing-l);
 
     > * {
-        max-width: 20rem;
+        max-width: calc(var(--jkl-breakpoint-medium) / 2);
     }
-}
-
-.link {
-    color: inherit;
 }
 
 // Quiz som ikke kan startes: dempet og uten lenke, så den ikke ser klikkbar ut.

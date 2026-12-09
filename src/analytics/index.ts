@@ -1,7 +1,7 @@
 import { answerKeys } from "@/quiz/answers";
 import type { Question } from "@/quiz/types";
 import { analyticsEnabled, API_URL } from "./config";
-import { experimentVariant, track } from "./posthog";
+import { experimentVariant } from "./posthog";
 import { getSessionId } from "./session";
 
 export { analyticsEnabled, MIN_SVAR_FOR_STATISTIKK } from "./config";

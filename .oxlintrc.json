@@ -1,0 +1,13 @@
+{
+    "$schema": "./node_modules/oxlint/configuration_schema.json",
+    "jsPlugins": ["./scripts/oxlint-jokul-elements.mjs"],
+    "ignorePatterns": [".github/skills/**", "worker/**", "out/**", ".next/**"],
+    "overrides": [
+        {
+            "files": ["app/**/*.tsx", "src/**/*.tsx"],
+            "rules": {
+                "fremtind/jokul-elements": "error"
+            }
+        }
+    ]
+}
