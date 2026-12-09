@@ -16,7 +16,7 @@
         "format:check": "prettier --check .",
         "lint": "stylelint \"**/*.scss\" && oxlint --deny-warnings app src",
         "check": "node --experimental-strip-types scripts/check-questions.ts",
-        "test": "node --experimental-strip-types scripts/test-quiz-status.ts && node --experimental-strip-types scripts/test-scoring.ts && node --experimental-strip-types scripts/test-qr-payload.ts",
+        "test": "node --experimental-strip-types scripts/test-quiz-status.ts && node --experimental-strip-types scripts/test-scoring.ts && node --experimental-strip-types scripts/test-qr-payload.ts && node --experimental-strip-types scripts/test-vcard.ts",
         "a11y": "node scripts/a11y.mjs",
         "verify": "pnpm typecheck && pnpm format:check && pnpm lint && pnpm check && pnpm test && pnpm worker:verify",
         "worker:verify": "pnpm --filter fremtind-games-worker typecheck && pnpm --filter fremtind-games-worker test"

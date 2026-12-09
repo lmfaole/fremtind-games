@@ -1,3 +1,5 @@
+@use "@fremtind/jokul/styles/jkl";
+
 .page {
     box-sizing: border-box;
     max-width: var(--jkl-breakpoint-medium);
@@ -23,4 +25,11 @@
 
 .back {
     align-self: flex-start;
+}
+
+// Fullbredde på mobil, naturlig bredde fra medium skjerm, som ButtonGroup.
+.pick {
+    @include jkl.from-medium-device {
+        align-self: flex-start;
+    }
 }

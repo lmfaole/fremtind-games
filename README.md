@@ -2,17 +2,17 @@
 
 En quiz om Norge og Sveriges popkultur og historie, som stiller ett spørsmål om gangen. Bygget med [Jøkul](https://jokul.fremtind.no) og Next.js, og publisert som statiske filer til GitHub Pages på [fremtind.games](https://fremtind.games).
 
-| Rute                       | Innhold                                                                                                                                   |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                        | Forside med seksjonene «Quizer» (kort med bilde, tittel, antall spørsmål, og eventuelt poeng eller åpningstid) og «Verktøy» (`src/tools`) |
-| `/quizer/<slug>`           | Quizens egen forside: beskrivelse, eget bannerbilde og start/resultat                                                                     |
-| `/quizer/<slug>/lag`       | Lagnavn, før første spørsmål                                                                                                              |
-| `/quizer/<slug>/medlemmer` | Opptil fire lagmedlemmer                                                                                                                  |
-| `/quizer/<slug>/1` … `/N`  | Ett spørsmål per side, én side per spørsmål                                                                                               |
-| `/quizer/<slug>/resultat`  | Oppsummering, regnet ut fra de lagrede svarene. Viser valgfri statistikk                                                                  |
-| `/quiz/…`                  | Gamle URL-er. Omdirigerer til tilsvarende `/quizer/norge-sverige-1/…`                                                                     |
-| `/personvern`              | Personvernerklæring (hva som samles inn)                                                                                                  |
-| `/qr`                      | QR-generator: lenke, quiz, Wi-Fi eller kontakt til PNG/SVG (nettleseren)                                                                  |
+| Rute                       | Innhold                                                                                                                                                       |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`                        | Forside med seksjonene «Quizer» (kort med bilde, tittel, antall spørsmål, og eventuelt poeng eller åpningstid) og «Verktøy» (`src/tools`)                     |
+| `/quizer/<slug>`           | Quizens egen forside: beskrivelse, eget bannerbilde og start/resultat                                                                                         |
+| `/quizer/<slug>/lag`       | Lagnavn, før første spørsmål                                                                                                                                  |
+| `/quizer/<slug>/medlemmer` | Opptil fire lagmedlemmer                                                                                                                                      |
+| `/quizer/<slug>/1` … `/N`  | Ett spørsmål per side, én side per spørsmål                                                                                                                   |
+| `/quizer/<slug>/resultat`  | Oppsummering, regnet ut fra de lagrede svarene. Viser valgfri statistikk                                                                                      |
+| `/quiz/…`                  | Gamle URL-er. Omdirigerer til tilsvarende `/quizer/norge-sverige-1/…`                                                                                         |
+| `/personvern`              | Personvernerklæring (hva som samles inn)                                                                                                                      |
+| `/qr`                      | QR-generator: lenke, quiz, Wi-Fi eller kontakt til PNG/SVG (nettleseren). Kontakt hentes fra telefonen eller `.vcf`. Utfylling via URL, se `docs/friksjon.md` |
 
 ## Kom i gang
 

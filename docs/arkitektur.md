@@ -58,13 +58,15 @@ Hvert spørsmål har sin egen URL, slik at en refresh ikke starter quizen på ny
 
 Alt ligger i nettleseren, og alle lese- og skrivefunksjoner tåler at lagring er blokkert.
 
-| Nøkkel                            | Lager            | Innhold                                    | Fil                   |
-| --------------------------------- | ---------------- | ------------------------------------------ | --------------------- |
-| `fremtind-games:<slug>:svar`      | `sessionStorage` | `Record<spørsmåls-id, string[]>`           | `src/quiz/storage.ts` |
-| `fremtind-games:<slug>:lag`       | `sessionStorage` | Lagnavn (`string`)                         | `src/quiz/storage.ts` |
-| `fremtind-games:<slug>:medlemmer` | `sessionStorage` | Medlemmer (`string[]`)                     | `src/quiz/storage.ts` |
-| `fremtind-games:<slug>:fullfort`  | `localStorage`   | Fullført resultat (svar), låser quizen     | `src/quiz/storage.ts` |
-| `fremtind-games:brand`            | `localStorage`   | Valgt merkevare (`data-brand` på `<html>`) | `src/brand.ts`        |
+| Nøkkel                             | Lager            | Innhold                                     | Fil                   |
+| ---------------------------------- | ---------------- | ------------------------------------------- | --------------------- |
+| `fremtind-games:<slug>:svar`       | `sessionStorage` | `Record<spørsmåls-id, string[]>`            | `src/quiz/storage.ts` |
+| `fremtind-games:<slug>:lag`        | `sessionStorage` | Lagnavn (`string`)                          | `src/quiz/storage.ts` |
+| `fremtind-games:<slug>:medlemmer`  | `sessionStorage` | Medlemmer (`string[]`)                      | `src/quiz/storage.ts` |
+| `fremtind-games:forrige:lag`       | `sessionStorage` | Siste lagnavn i økten, fyller ut neste quiz | `src/quiz/storage.ts` |
+| `fremtind-games:forrige:medlemmer` | `sessionStorage` | Siste medlemmer i økten                     | `src/quiz/storage.ts` |
+| `fremtind-games:<slug>:fullfort`   | `localStorage`   | Fullført resultat (svar), låser quizen      | `src/quiz/storage.ts` |
+| `fremtind-games:brand`             | `localStorage`   | Valgt merkevare (`data-brand` på `<html>`)  | `src/brand.ts`        |
 
 Alle lagringsfunksjonene tar quizens slug, slik at quizene ikke deler svar eller lås. Før quizene fikk hver sin nøkkel lå det fullførte resultatet i `fremtind-games:fullfort`. `readCompleted("norge-sverige-1")` flytter den gamle nøkkelen til den nye ved lesing (idempotent: uten gammel nøkkel skjer ingenting, og en eksisterende ny verdi overskrives ikke), så de som allerede har fullført fortsatt er låst. `sessionStorage` er ikke migrert.
 

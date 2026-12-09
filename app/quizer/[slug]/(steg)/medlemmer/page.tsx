@@ -1,14 +1,16 @@
 "use client";
 import { ButtonGroup } from "@/quiz/ButtonGroup";
 import { Flex } from "@fremtind/jokul/flex";
+import { Button } from "@fremtind/jokul/button";
 import { NavLink } from "@fremtind/jokul/nav-link";
 import { TextInput } from "@fremtind/jokul/text-input";
 import { Title } from "@fremtind/jokul/typography";
 import { useRouter } from "next/navigation";
 import { type FormEventHandler, useEffect, useState } from "react";
+import { canPickContacts, pickContacts } from "@/contacts/picker";
 import styles from "@/quiz/QuestionPage.module.scss";
 import { QuizGate } from "@/quiz/QuizGate";
-import { readMembers, saveMembers } from "@/quiz/storage";
+import { readMembers, readPreviousMembers, saveMembers } from "@/quiz/storage";
 import { useCompletedRedirect } from "@/quiz/useCompletedRedirect";
 import { useQuiz } from "@/quiz/useQuiz";
 
@@ -20,11 +22,24 @@ const MembersPageForm = () => {
     const { slug } = useQuiz();
     useCompletedRedirect(slug);
     const [members, setMembers] = useState<string[]>([""]);
+    const [canPick, setCanPick] = useState(false);
 
     useEffect(() => {
-        const stored = readMembers(slug).slice(0, MAX_MEMBERS);
-        setMembers(stored.length > 0 ? stored : [""]);
+        setCanPick(canPickContacts());
+        const stored = readMembers(slug);
+        const initial = (stored.length > 0 ? stored : readPreviousMembers()).slice(0, MAX_MEMBERS);
+        setMembers(initial.length > 0 ? initial : [""]);
     }, [slug]);
+
+    // Valgte kontakter fyller tomme felt først, deretter nye, opp til maks antall.
+    const fromContacts = async () => {
+        const names = (await pickContacts(true)).map(({ name }) => name).filter(Boolean);
+        setMembers((current) => {
+            const filled = current.filter((member) => member.trim());
+            const merged = [...filled, ...names.filter((name) => !filled.includes(name))];
+            return (merged.length > 0 ? merged : [""]).slice(0, MAX_MEMBERS);
+        });
+    };
 
     const update = (index: number, value: string) =>
         setMembers((current) => current.map((member, i) => (i === index ? value : member)));
@@ -48,6 +63,16 @@ const MembersPageForm = () => {
                 <Title as="h1" size="l">
                     Hvem er med på laget?
                 </Title>
+                {canPick && (
+                    <Button
+                        type="button"
+                        variant="secondary"
+                        className={styles.pick}
+                        onClick={fromContacts}
+                    >
+                        Hent fra kontakter
+                    </Button>
+                )}
                 {members.map((member, index) => (
                     <TextInput
                         key={index}

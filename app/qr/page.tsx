@@ -1,14 +1,19 @@
 // Jøkul 6.3.0 har ingen "use client"-direktiver, så komponentene kan ikke
 // rendres i en Server Component.
 "use client";
+import { Button } from "@fremtind/jokul/button";
+import { FileInput } from "@fremtind/jokul/file-input";
 import { Flex } from "@fremtind/jokul/flex";
 import { Image } from "@fremtind/jokul/image";
 import { Logo } from "@fremtind/jokul/logo";
+import { ErrorMessage, SuccessMessage } from "@fremtind/jokul/message";
 import { NavLink } from "@fremtind/jokul/nav-link";
 import { Select } from "@fremtind/jokul/select";
 import { TextInput } from "@fremtind/jokul/text-input";
 import { Text, Title } from "@fremtind/jokul/typography";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { canPickContacts, pickContacts } from "@/contacts/picker";
+import { type Contact, parseVcards } from "@/contacts/vcard";
 import { makeSvg, svgToPng } from "@/qr/make";
 import { quizUrl, SITE_URL, vcardPayload, type WifiSecurity, wifiPayload } from "@/qr/payload";
 import { ButtonGroup } from "@/quiz/ButtonGroup";
@@ -35,8 +40,13 @@ const securities: { value: WifiSecurity; label: string }[] = [
     { value: "nopass", label: "Ingen" },
 ];
 
+type QrType = (typeof types)[number]["value"];
+
+const isOneOf = <T extends string>(value: string | null, options: readonly { value: T }[]) =>
+    options.find((option) => option.value === value)?.value;
+
 const QrPage = () => {
-    const [type, setType] = useState<(typeof types)[number]["value"]>("lenke");
+    const [type, setType] = useState<QrType>("lenke");
     const [text, setText] = useState(SITE_URL);
     const [quiz, setQuiz] = useState(quizzes[0].slug);
     const [ssid, setSsid] = useState("");
@@ -47,6 +57,50 @@ const QrPage = () => {
     const [email, setEmail] = useState("");
     const [organization, setOrganization] = useState("");
     const [color, setColor] = useState<string>();
+    const [canPick, setCanPick] = useState(false);
+    const [imported, setImported] = useState<"ok" | "tom">();
+
+    // Forhåndsutfylling fra URL-en, så en lenke kan dele et ferdig utfylt skjema. Leses etter
+    // hydrering, siden siden er statisk. Wi-Fi-passord tas aldri fra URL-en, der det havner i loggene.
+    useEffect(() => {
+        setCanPick(canPickContacts());
+        const params = new URLSearchParams(window.location.search);
+        const set = (key: string, apply: (value: string) => void) => {
+            const value = params.get(key);
+            if (value !== null) apply(value);
+        };
+        const fromUrl = isOneOf(params.get("type"), types);
+        if (fromUrl) setType(fromUrl);
+        set("tekst", setText);
+        const slug = params.get("quiz");
+        if (quizzes.some((entry) => entry.slug === slug)) setQuiz(slug!);
+        set("ssid", setSsid);
+        const fromUrlSecurity = isOneOf(params.get("sikkerhet"), securities);
+        if (fromUrlSecurity) setSecurity(fromUrlSecurity);
+        set("navn", setName);
+        set("telefon", setPhone);
+        set("epost", setEmail);
+        set("organisasjon", setOrganization);
+    }, []);
+
+    const fill = (contact: Contact | undefined) => {
+        setImported(contact ? "ok" : "tom");
+        if (!contact) return;
+        setName(contact.name);
+        setPhone(contact.phone);
+        setEmail(contact.email);
+        setOrganization(contact.organization);
+    };
+
+    const fromContacts = async () => {
+        const [contact] = await pickContacts(false);
+        if (contact) fill(contact);
+    };
+
+    const fromFile = async (files: { file: File }[]) => {
+        const file = files[0]?.file;
+        if (file) fill(parseVcards(await file.text())[0]);
+    };
 
     // SVG-en bygges som streng, så Jøkuls Logo rendres skjult og innholdet leses ut av DOM-en.
     const logoRef = useRef<HTMLDivElement>(null);
@@ -105,9 +159,7 @@ const QrPage = () => {
                     width="100%"
                     value={type}
                     items={[...types]}
-                    onChange={(event) =>
-                        setType(event.target.value as (typeof types)[number]["value"])
-                    }
+                    onChange={(event) => setType(event.target.value as QrType)}
                 />
                 {type === "lenke" && (
                     <TextInput
@@ -155,6 +207,36 @@ const QrPage = () => {
                 )}
                 {type === "kontakt" && (
                     <>
+                        {canPick && (
+                            <Button
+                                type="button"
+                                variant="secondary"
+                                className={styles.pick}
+                                onClick={fromContacts}
+                            >
+                                Hent fra kontakter
+                            </Button>
+                        )}
+                        <FileInput
+                            legend="Kontaktkort"
+                            description="Last opp en .vcf-fil, for eksempel delt fra Kontakter-appen. Filen leses bare i nettleseren."
+                            accept=".vcf,text/vcard,text/x-vcard"
+                            multiple={false}
+                            variant="small"
+                            value={[]}
+                            onChange={(_, files) => fromFile(files)}
+                        />
+                        {imported === "ok" && (
+                            <SuccessMessage>
+                                Feltene er fylt ut. Sjekk at alt stemmer.
+                            </SuccessMessage>
+                        )}
+                        {imported === "tom" && (
+                            <ErrorMessage>
+                                Fant ingen kontakt i filen. Velg en .vcf-fil med navn, telefon eller
+                                e-post.
+                            </ErrorMessage>
+                        )}
                         <TextInput
                             label="Navn"
                             value={name}

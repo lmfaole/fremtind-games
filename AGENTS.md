@@ -35,6 +35,7 @@ fremtind.games: statiske quizer (Next.js 16, `output: "export"`, React 19, Jøku
 | `src/quiz/storage.ts`                                                     | Lagring per quiz-slug (svar, lagnavn, medlemmer, fullført)                                                                        |
 | `src/quiz/score.ts`                                                       | `readScore`: poeng for en fullført quiz, brukt av forsiden                                                                        |
 | `src/analytics/`                                                          | Valgfri statistikk: `sendAnswer`, `fetchStats`, `QuestionStats`                                                                   |
+| `src/contacts/`                                                           | `parseVcards` (.vcf) og `pickContacts` (Contact Picker API), brukt av QR og medlemmer                                             |
 | `src/ui/SiteHeader.tsx`                                                   | Felles header i rotlayouten: symbollogo til forsiden og `SiteMenu`. Ligger på alle sider                                          |
 | `src/ui/Hero.tsx`                                                         | Bannerbilde (utsnitt via `imagePosition`), valgfri tilbake-`NavLink`, tittel og tekst. Forsiden og quizens forside                |
 | `src/ui/SiteMenu.tsx`                                                     | Hamburgermeny (Jøkul `Menu`) med forside, quizer og verktøy fra registrene                                                        |

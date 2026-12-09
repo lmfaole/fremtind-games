@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import { type FormEventHandler, useEffect, useState } from "react";
 import styles from "@/quiz/QuestionPage.module.scss";
 import { QuizGate } from "@/quiz/QuizGate";
-import { readTeamName, saveTeamName } from "@/quiz/storage";
+import { readPreviousTeamName, readTeamName, saveTeamName } from "@/quiz/storage";
 import { useCompletedRedirect } from "@/quiz/useCompletedRedirect";
 import { useQuiz } from "@/quiz/useQuiz";
 
@@ -21,7 +21,7 @@ const TeamPageForm = () => {
     const [name, setName] = useState("");
     const [error, setError] = useState<string>();
 
-    useEffect(() => setName(readTeamName(slug)), [slug]);
+    useEffect(() => setName(readTeamName(slug) || readPreviousTeamName()), [slug]);
 
     const submit: FormEventHandler<HTMLFormElement> = (event) => {
         event.preventDefault();

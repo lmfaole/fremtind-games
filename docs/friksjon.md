@@ -21,6 +21,12 @@ Alle `TextInput`, `NumberInput` og `TextArea` må ha `autoComplete`. Bruk et aut
 autoComplete = "off";
 ```
 
+## Tiltak i appen
+
+- **QR-kontakt:** «Hent fra kontakter» (Contact Picker API, bare Chrome på Android) og opplasting av kontaktkort (`.vcf`) fyller ut feltene. Feltene har autofyll for brukerens egne opplysninger. Lesingen ligger i `src/contacts/` (`parseVcards`, `pickContacts`) og testes i `scripts/test-vcard.ts`.
+- **QR via URL:** `/qr/?type=…` fyller ut skjemaet, så en lenke kan dele en ferdig QR-kode. Parametre: `type` (`lenke`, `quiz`, `wifi`, `kontakt`), `tekst`, `quiz` (slug), `ssid`, `sikkerhet` (`WPA`, `WEP`, `nopass`), `navn`, `telefon`, `epost` og `organisasjon`. Eksempel: `/qr/?type=quiz&quiz=norge-sverige-2`. Wi-Fi-passord tas aldri fra URL-en.
+- **Lag og medlemmer:** fylles ut fra forrige quiz i samme fane (`fremtind-games:forrige:*` i sessionStorage). Feltene har `autoComplete="on"` med `name`, så nettleseren også foreslår navn brukt før. Medlemmer kan hentes fra kontakter der det støttes. Ingenting lagres varig, så navnene blir ikke liggende på delte maskiner.
+
 ## Personvern
 
 Data fra kontakter og filer leses bare i nettleseren og sendes ingen steder. Lagres noe nytt på enheten, skal brukeren spørres og personvernsiden oppdateres.

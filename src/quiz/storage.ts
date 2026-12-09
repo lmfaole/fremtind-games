@@ -1,5 +1,9 @@
 const key = (slug: string, name: string) => `fremtind-games:${slug}:${name}`;
 
+// Siste lag i økten, på tvers av quizer, så neste quiz kan fylles ut uten å skrive alt på nytt.
+// Bare i sessionStorage: navnene skal ikke bli liggende på delte maskiner.
+const previousKey = (name: string) => `fremtind-games:forrige:${name}`;
+
 const isStringList = (value: unknown): value is string[] =>
     Array.isArray(value) && value.every((entry) => typeof entry === "string");
 
@@ -48,6 +52,7 @@ export const readTeamName = (slug: string): string => {
 export const saveTeamName = (slug: string, name: string) => {
     try {
         window.sessionStorage.setItem(key(slug, "lag"), name);
+        window.sessionStorage.setItem(previousKey("lag"), name);
     } catch {
         // Lagnavnet går tapt ved refresh, men quizen fungerer videre.
     }
@@ -67,8 +72,30 @@ export const readMembers = (slug: string): string[] => {
 export const saveMembers = (slug: string, members: string[]) => {
     try {
         window.sessionStorage.setItem(key(slug, "medlemmer"), JSON.stringify(members));
+        window.sessionStorage.setItem(previousKey("medlemmer"), JSON.stringify(members));
     } catch {
         // Medlemmene går tapt ved refresh, men quizen fungerer videre.
+    }
+};
+
+/** Lagnavnet fra forrige quiz i økten, eller tom streng. */
+export const readPreviousTeamName = (): string => {
+    try {
+        return window.sessionStorage.getItem(previousKey("lag")) ?? "";
+    } catch {
+        return "";
+    }
+};
+
+/** Medlemmene fra forrige quiz i økten. */
+export const readPreviousMembers = (): string[] => {
+    try {
+        const parsed: unknown = JSON.parse(
+            window.sessionStorage.getItem(previousKey("medlemmer")) ?? "[]",
+        );
+        return isStringList(parsed) ? parsed : [];
+    } catch {
+        return [];
     }
 };
 

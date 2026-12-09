@@ -34,7 +34,8 @@ const Personvern = () => (
             </Title>
             <Text>
                 Svarene dine, lagnavn og medlemmer lagres i nettleseren (sessionStorage) mens du
-                spiller, slik at en refresh ikke starter quizen på nytt. Når du er ferdig, lagres
+                spiller, slik at en refresh ikke starter quizen på nytt. Det siste laget fyller ut
+                neste quiz i samme fane, og forsvinner når fanen lukkes. Når du er ferdig, lagres
                 svarene dine også varig i nettleseren (localStorage), slik at quizen bare kan tas én
                 gang og du kan se resultatet ditt igjen. Valgt merkevare lagres også. Dette forlater
                 aldri enheten din.
@@ -44,7 +45,9 @@ const Personvern = () => (
             </Title>
             <Text>
                 Statistikken om svar lagres i en database hos Cloudflare. Atferdsanalysen går til
-                PostHog (EU-region). Lagnavn og medlemmer forlater aldri enheten din.
+                PostHog (EU-region). Lagnavn og medlemmer forlater aldri enheten din. Kontakter du
+                henter fra telefonen eller fra et kontaktkort, leses bare i nettleseren og sendes
+                ingen steder.
             </Text>
         </Flex>
     </main>
