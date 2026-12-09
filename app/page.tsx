@@ -115,6 +115,11 @@ const Home = () => {
                         {tools.map((tool) => (
                             <ListItem key={tool.slug} className={styles.item}>
                                 <Card as="a" href={tool.href} padding="m" className={styles.card}>
+                                    <CardImage
+                                        src={tool.image}
+                                        alt={tool.imageAlt}
+                                        className={styles.image}
+                                    />
                                     <Flex direction="column" gap="xs">
                                         <Title as="h3" size="m">
                                             {tool.title}

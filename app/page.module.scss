@@ -1,3 +1,5 @@
+@use "@fremtind/jokul/styles/jkl";
+
 .page {
     box-sizing: border-box;
     flex: 1;
@@ -31,11 +33,24 @@
 
 .list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(calc(var(--jkl-breakpoint-medium) / 2), 1fr));
+    grid-template-columns: 1fr;
     gap: var(--jkl-spacing-m);
     margin: 0;
     padding: 0;
     list-style: none;
+}
+
+// Én kolonne på mobil, to på nettbrett og tre på desktop, så kortene fyller bredden som headeren.
+@include jkl.from-medium-device {
+    .list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@include jkl.from-large-device {
+    .list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 }
 
 // Jøkul-listen har punkttegn og innrykk. Kortene står i et rutenett uten dem.
