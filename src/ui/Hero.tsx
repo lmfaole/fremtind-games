@@ -7,6 +7,7 @@ import { Logo } from "@fremtind/jokul/logo";
 import { NavLink } from "@fremtind/jokul/nav-link";
 import { Title } from "@fremtind/jokul/typography";
 import type { ReactNode } from "react";
+import { SiteMenu } from "./SiteMenu";
 import styles from "./Hero.module.scss";
 
 /**
@@ -29,13 +30,16 @@ export const Hero = ({
     <section className={styles.hero}>
         <header className={styles.header}>
             <a href="/" aria-label="Fremtind games, til forsiden" className={styles.logo}>
-                <Logo />
+                <Logo isSymbol centered={false} />
             </a>
-            {back && (
-                <NavLink as="a" href={back.href} back>
-                    {back.label}
-                </NavLink>
-            )}
+            <div className={styles.actions}>
+                {back && (
+                    <NavLink as="a" href={back.href} back>
+                        {back.label}
+                    </NavLink>
+                )}
+                <SiteMenu />
+            </div>
         </header>
         <Image src={image} alt={imageAlt} className={styles.image} />
         <Flex direction="column" gap="m" className={styles.text}>
