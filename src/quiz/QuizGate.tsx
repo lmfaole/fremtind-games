@@ -56,10 +56,7 @@ export const QuizGate = ({ children }: { children: ReactNode }) => {
             {quiz.closes && quizStatus(quiz) === "closed" && (
                 <Text>Stengte {formatQuizTime(quiz.closes)}.</Text>
             )}
-            <LinkButtonGroup
-                className={styles.actions}
-                main={{ href: "/", label: "Til forsiden" }}
-            />
+            <LinkButtonGroup bottom main={{ href: "/", label: "Til forsiden" }} />
         </Flex>
     );
 };

@@ -46,8 +46,8 @@ const ResultPage = () => {
     }, [slug, questions]);
 
     return (
-        <Flex direction="column" gap="m" alignItems="center" className={styles.page}>
-            <Title as="h1" size="l" center>
+        <Flex direction="column" gap="m" className={styles.page}>
+            <Title as="h1" size="l">
                 {score === undefined
                     ? "Regner ut resultatet …"
                     : `Du fikk ${formatPoints(score)} av ${questions.length} poeng`}
@@ -97,10 +97,7 @@ const ResultPage = () => {
                     );
                 })}
             </Accordion>
-            <LinkButtonGroup
-                className={styles.actions}
-                main={{ href: "/", label: "Til forsiden" }}
-            />
+            <LinkButtonGroup bottom main={{ href: "/", label: "Til forsiden" }} />
         </Flex>
     );
 };

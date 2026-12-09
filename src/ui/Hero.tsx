@@ -3,9 +3,9 @@
 "use client";
 import { Flex } from "@fremtind/jokul/flex";
 import { Image } from "@fremtind/jokul/image";
-import { NavLink } from "@fremtind/jokul/nav-link";
 import { Title } from "@fremtind/jokul/typography";
 import type { CSSProperties, ReactNode } from "react";
+import { BackLink } from "./BackLink";
 import styles from "./Hero.module.scss";
 
 /**
@@ -33,11 +33,7 @@ export const Hero = ({
             <Image src={image} alt={imageAlt} className={styles.image} />
         </div>
         <Flex direction="column" gap="m" className={styles.text}>
-            {back && (
-                <NavLink as="a" href={back.href} back className={styles.back}>
-                    {back.label}
-                </NavLink>
-            )}
+            {back && <BackLink href={back.href}>{back.label}</BackLink>}
             <Title as="h1" size="xl">
                 {title}
             </Title>

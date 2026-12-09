@@ -1,0 +1,23 @@
+// Samme bredde og innrykk som headeren og bannerteksten, så alle sider deler venstrekant.
+.page {
+    box-sizing: border-box;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: var(--jkl-breakpoint-large);
+    margin: 0 auto;
+    padding: var(--jkl-spacing-l) var(--jkl-spacing-l) var(--jkl-spacing-xl);
+}
+
+.column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--jkl-spacing-m);
+    width: 100%;
+}
+
+.narrow {
+    max-width: var(--jkl-breakpoint-medium);
+}

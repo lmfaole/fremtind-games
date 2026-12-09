@@ -3,7 +3,6 @@ import { ButtonGroup } from "@/quiz/ButtonGroup";
 import { CheckboxPanel } from "@fremtind/jokul/checkbox-panel";
 import { Flex } from "@fremtind/jokul/flex";
 import { FieldGroup } from "@fremtind/jokul/input-group";
-import { NavLink } from "@fremtind/jokul/nav-link";
 import { NumberInput } from "@fremtind/jokul/number-input";
 import { ProgressBar } from "@fremtind/jokul/progress-bar";
 import { RadioPanel } from "@fremtind/jokul/radio-panel";
@@ -16,6 +15,7 @@ import styles from "./QuestionPage.module.scss";
 import { answerKeys, isAnswered, isCorrect, sectionOf } from "./answers";
 import type { Question } from "./types";
 import { getQuiz } from "@/quizzes";
+import { BackLink } from "@/ui/BackLink";
 import { useCompletedRedirect } from "./useCompletedRedirect";
 import { readAnswers, saveAnswer } from "./storage";
 
@@ -105,7 +105,7 @@ export const QuestionPage = ({ slug, index }: { slug: string; index: number }) =
 
     return (
         <>
-            <Flex direction="column" gap="xs" className={styles.header}>
+            <Flex direction="column" gap="xs">
                 <ProgressBar
                     aria-valuenow={index + 1}
                     aria-valuemax={questions.length}
@@ -115,14 +115,11 @@ export const QuestionPage = ({ slug, index }: { slug: string; index: number }) =
                     {sectionOf(quiz, question).title} · Spørsmål {index + 1} av {questions.length}
                 </Text>
             </Flex>
-            <Flex className={styles.header}>
-                <NavLink
-                    back
-                    href={index === 0 ? `/quizer/${slug}/medlemmer/` : `/quizer/${slug}/${index}/`}
-                >
-                    {index === 0 ? "Lagmedlemmer" : "Forrige spørsmål"}
-                </NavLink>
-            </Flex>
+            <BackLink
+                href={index === 0 ? `/quizer/${slug}/medlemmer/` : `/quizer/${slug}/${index}/`}
+            >
+                {index === 0 ? "Lagmedlemmer" : "Forrige spørsmål"}
+            </BackLink>
             <Flex as="form" direction="column" gap="m" className={styles.form} onSubmit={submit}>
                 <Flex direction="column" gap="m" asChild>
                     <FieldGroup
@@ -176,7 +173,7 @@ export const QuestionPage = ({ slug, index }: { slug: string; index: number }) =
                     </FieldGroup>
                 </Flex>
                 <ButtonGroup
-                    className={styles.actions}
+                    bottom
                     mainAction={{ type: "submit", children: isLast ? "Se resultat" : "Fortsett" }}
                     secondaryAction={{ type: "button", children: "Hopp over", onClick: skip }}
                 />

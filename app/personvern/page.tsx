@@ -2,16 +2,14 @@
 // rendres i en Server Component.
 "use client";
 import { Flex } from "@fremtind/jokul/flex";
-import { NavLink } from "@fremtind/jokul/nav-link";
 import { Text, Title } from "@fremtind/jokul/typography";
-import styles from "./page.module.scss";
+import { BackLink } from "@/ui/BackLink";
+import { Page } from "@/ui/Page";
 
 const Personvern = () => (
-    <main className={styles.page}>
+    <Page>
         <Flex direction="column" gap="m">
-            <NavLink as="a" href="/" back className={styles.back}>
-                Til forsiden
-            </NavLink>
+            <BackLink href="/">Til forsiden</BackLink>
             <Title as="h1" size="l">
                 Personvern
             </Title>
@@ -50,7 +48,7 @@ const Personvern = () => (
                 ingen steder.
             </Text>
         </Flex>
-    </main>
+    </Page>
 );
 
 export default Personvern;

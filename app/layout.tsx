@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { PostHogInit } from "@/analytics/PostHogInit";
 import { applyStoredBrandScript } from "@/brand";
+import { SiteFooter } from "@/ui/SiteFooter";
 import { SiteHeader } from "@/ui/SiteHeader";
 import "./globals.scss";
 
@@ -23,6 +24,7 @@ const RootLayout = ({ children }: { children: ReactNode }) => (
             <PostHogInit />
             <SiteHeader />
             {children}
+            <SiteFooter />
         </body>
     </html>
 );

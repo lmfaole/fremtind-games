@@ -13,9 +13,18 @@ interface LinkAction {
  * Som Jøkuls `ButtonGroup`, men med lenker (`Button as="a"`). `ButtonGroup` er typet bare for
  * `button`, og navigasjon skal være ekte lenker, ikke `onClick` med `router.push`.
  */
-export const LinkButtonGroup = ({ main, className }: { main: LinkAction; className?: string }) => (
+export const LinkButtonGroup = ({
+    main,
+    bottom = false,
+    className,
+}: {
+    main: LinkAction;
+    /** Nederst på siden på mobil, rett under innholdet fra medium skjerm. */
+    bottom?: boolean;
+    className?: string;
+}) => (
     <Flex
-        className={className ? `${styles.group} ${className}` : styles.group}
+        className={[styles.group, bottom && styles.bottom, className].filter(Boolean).join(" ")}
         direction="column"
         alignItems="stretch"
         gap="8"

@@ -3,12 +3,9 @@
 "use client";
 import { Card, CardImage } from "@fremtind/jokul/card";
 import { Flex } from "@fremtind/jokul/flex";
-import { Link } from "@fremtind/jokul/link";
 import { ListItem, UnorderedList } from "@fremtind/jokul/list";
-import { Select } from "@fremtind/jokul/select";
 import { Text, Title } from "@fremtind/jokul/typography";
 import { useEffect, useState } from "react";
-import { brands, readBrand, setBrand } from "@/brand";
 import { formatPoints } from "@/quiz/answers";
 import { readScore } from "@/quiz/score";
 import { formatQuizTime, type QuizStatus, quizStatus } from "@/quiz/status";
@@ -18,7 +15,6 @@ import { Hero } from "@/ui/Hero";
 import styles from "./page.module.scss";
 
 const Home = () => {
-    const [brand, setBrandState] = useState("");
     // Fullført resultat finnes bare i nettleseren, så det leses etter hydrering.
     const [scores, setScores] = useState<Record<string, number | null>>({});
 
@@ -28,7 +24,6 @@ const Home = () => {
 
     useEffect(() => {
         setStatuses(Object.fromEntries(quizzes.map((quiz) => [quiz.slug, quizStatus(quiz)])));
-        setBrandState(readBrand());
         setScores(Object.fromEntries(quizzes.map((quiz) => [quiz.slug, readScore(quiz)])));
     }, []);
 
@@ -134,27 +129,6 @@ const Home = () => {
                     </UnorderedList>
                 </section>
             </main>
-            <footer className={styles.footer}>
-                <Flex
-                    direction="column"
-                    gap="s"
-                    className={`${styles.bar} ${styles.footerContent}`}
-                >
-                    <Select
-                        label="Velg merkevare"
-                        width="100%"
-                        value={brand}
-                        items={brands.map(({ value, label }) => ({ value, label }))}
-                        onChange={(event) => {
-                            setBrandState(event.target.value);
-                            setBrand(event.target.value);
-                        }}
-                    />
-                    <Text size="s" subdued>
-                        <Link href="/personvern/">Personvern</Link>
-                    </Text>
-                </Flex>
-            </footer>
         </div>
     );
 };

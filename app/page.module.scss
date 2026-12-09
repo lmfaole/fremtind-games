@@ -7,10 +7,6 @@
     color: var(--jkl-color-text-default);
 }
 
-.footer {
-    border-top: var(--jkl-border-width-1) solid var(--jkl-color-border-subdued);
-}
-
 .bar {
     box-sizing: border-box;
     width: 100%;
@@ -57,15 +53,6 @@
 .image {
     aspect-ratio: 16 / 9;
     object-fit: cover;
-}
-
-.footerContent {
-    padding-top: var(--jkl-spacing-l);
-    padding-bottom: var(--jkl-spacing-l);
-
-    > * {
-        max-width: calc(var(--jkl-breakpoint-medium) / 2);
-    }
 }
 
 // Quiz som ikke kan startes: dempet og uten lenke, så den ikke ser klikkbar ut.

@@ -1,0 +1,8 @@
+@use "@fremtind/jokul/styles/jkl";
+
+// Fullbredde på mobil, naturlig bredde fra medium skjerm, som ButtonGroup.
+.pick {
+    @include jkl.from-medium-device {
+        align-self: flex-start;
+    }
+}

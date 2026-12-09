@@ -16,14 +16,17 @@ interface Action {
 export const ButtonGroup = ({
     mainAction,
     secondaryAction,
+    bottom = false,
     className,
 }: {
     mainAction: Action;
     secondaryAction?: Action;
+    /** Nederst på siden på mobil, rett under innholdet fra medium skjerm. */
+    bottom?: boolean;
     className?: string;
 }) => (
     <Flex
-        className={className ? `${styles.group} ${className}` : styles.group}
+        className={[styles.group, bottom && styles.bottom, className].filter(Boolean).join(" ")}
         direction="column"
         alignItems="stretch"
         gap="8"

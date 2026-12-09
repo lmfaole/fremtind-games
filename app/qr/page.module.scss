@@ -1,12 +1,3 @@
-@use "@fremtind/jokul/styles/jkl";
-
-.page {
-    box-sizing: border-box;
-    max-width: var(--jkl-breakpoint-medium);
-    margin: 0 auto;
-    padding: var(--jkl-spacing-l);
-}
-
 // Forhåndsvisningen har alltid lyst tema (data-theme), så koden får lys bakgrunn og skannes også i mørkt tema.
 .preview {
     align-self: center;
@@ -21,15 +12,4 @@
 // Jøkuls Image legger bildet absolutt i en boks, så boksen trenger egne mål.
 .qr {
     aspect-ratio: 1;
-}
-
-.back {
-    align-self: flex-start;
-}
-
-// Fullbredde på mobil, naturlig bredde fra medium skjerm, som ButtonGroup.
-.pick {
-    @include jkl.from-medium-device {
-        align-self: flex-start;
-    }
 }

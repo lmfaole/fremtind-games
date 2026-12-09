@@ -1,23 +1,4 @@
-@use "@fremtind/jokul/styles/jkl";
-
-.form,
-.header {
-    width: 100%;
-    max-width: var(--jkl-breakpoint-medium);
-}
-
-// Skjemaet fyller resten av skjermen, og navigasjonsknappene skyves ned til bunnen.
+// Skjemaet fyller resten av kolonnen, så knapper med `bottom` havner nederst på mobil.
 .form {
     flex: 1;
-}
-
-.actions {
-    margin-top: auto;
-}
-
-// Fullbredde på mobil, naturlig bredde fra medium skjerm, som ButtonGroup.
-.pick {
-    @include jkl.from-medium-device {
-        align-self: flex-start;
-    }
 }

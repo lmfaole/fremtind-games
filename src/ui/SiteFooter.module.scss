@@ -1,0 +1,15 @@
+.footer {
+    border-top: var(--jkl-border-width-1) solid var(--jkl-color-border-subdued);
+}
+
+.content {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: var(--jkl-breakpoint-large);
+    margin: 0 auto;
+    padding: var(--jkl-spacing-l);
+
+    > * {
+        max-width: calc(var(--jkl-breakpoint-medium) / 2);
+    }
+}

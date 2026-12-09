@@ -1,23 +1,24 @@
 // Jøkul 6.3.0 har ingen "use client"-direktiver, så komponentene kan ikke
 // rendres i en Server Component.
 "use client";
-import { Button } from "@fremtind/jokul/button";
 import { FileInput } from "@fremtind/jokul/file-input";
 import { Flex } from "@fremtind/jokul/flex";
 import { Image } from "@fremtind/jokul/image";
 import { Logo } from "@fremtind/jokul/logo";
 import { ErrorMessage, SuccessMessage } from "@fremtind/jokul/message";
-import { NavLink } from "@fremtind/jokul/nav-link";
 import { Select } from "@fremtind/jokul/select";
 import { TextInput } from "@fremtind/jokul/text-input";
 import { Text, Title } from "@fremtind/jokul/typography";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { canPickContacts, pickContacts } from "@/contacts/picker";
+import { ContactPickButton } from "@/contacts/ContactPickButton";
+import { pickContacts } from "@/contacts/picker";
 import { type Contact, parseVcards } from "@/contacts/vcard";
 import { makeSvg, svgToPng } from "@/qr/make";
 import { quizUrl, SITE_URL, vcardPayload, type WifiSecurity, wifiPayload } from "@/qr/payload";
 import { ButtonGroup } from "@/quiz/ButtonGroup";
 import { quizzes } from "@/quizzes";
+import { BackLink } from "@/ui/BackLink";
+import { Page } from "@/ui/Page";
 import styles from "./page.module.scss";
 
 const download = (href: string, filename: string) => {
@@ -57,13 +58,11 @@ const QrPage = () => {
     const [email, setEmail] = useState("");
     const [organization, setOrganization] = useState("");
     const [color, setColor] = useState<string>();
-    const [canPick, setCanPick] = useState(false);
     const [imported, setImported] = useState<"ok" | "tom">();
 
     // Forhåndsutfylling fra URL-en, så en lenke kan dele et ferdig utfylt skjema. Leses etter
     // hydrering, siden siden er statisk. Wi-Fi-passord tas aldri fra URL-en, der det havner i loggene.
     useEffect(() => {
-        setCanPick(canPickContacts());
         const params = new URLSearchParams(window.location.search);
         const set = (key: string, apply: (value: string) => void) => {
             const value = params.get(key);
@@ -139,14 +138,12 @@ const QrPage = () => {
     };
 
     return (
-        <main className={styles.page}>
+        <Page>
             <div hidden ref={logoRef} data-theme="light">
                 <Logo isSymbol centered />
             </div>
             <Flex direction="column" gap="m">
-                <NavLink as="a" href="/" back className={styles.back}>
-                    Til forsiden
-                </NavLink>
+                <BackLink href="/">Til forsiden</BackLink>
                 <Title as="h1" size="l">
                     QR-generator
                 </Title>
@@ -207,16 +204,7 @@ const QrPage = () => {
                 )}
                 {type === "kontakt" && (
                     <>
-                        {canPick && (
-                            <Button
-                                type="button"
-                                variant="secondary"
-                                className={styles.pick}
-                                onClick={fromContacts}
-                            >
-                                Hent fra kontakter
-                            </Button>
-                        )}
+                        <ContactPickButton onPick={fromContacts} />
                         <FileInput
                             legend="Kontaktkort"
                             description="Last opp en .vcf-fil, for eksempel delt fra Kontakter-appen. Filen leses bare i nettleseren."
@@ -293,7 +281,7 @@ const QrPage = () => {
                     </Text>
                 )}
             </Flex>
-        </main>
+        </Page>
     );
 };
 

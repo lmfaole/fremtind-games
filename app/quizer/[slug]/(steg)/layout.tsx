@@ -1,10 +1,8 @@
 import type { ReactNode } from "react";
-import styles from "@/quiz/Layout.module.scss";
+import { Page } from "@/ui/Page";
 
 // Felles ramme for lag, medlemmer, spørsmål og resultat. Quizens egen forside ligger utenfor
-// gruppen, siden den skal dekke hele skjermen med eget bilde.
-const StepLayout = ({ children }: { children: ReactNode }) => (
-    <main className={styles.page}>{children}</main>
-);
+// gruppen, siden den har eget bannerbilde.
+const StepLayout = ({ children }: { children: ReactNode }) => <Page>{children}</Page>;
 
 export default StepLayout;

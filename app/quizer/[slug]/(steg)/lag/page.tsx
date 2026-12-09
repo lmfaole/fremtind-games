@@ -1,7 +1,6 @@
 "use client";
 import { ButtonGroup } from "@/quiz/ButtonGroup";
 import { Flex } from "@fremtind/jokul/flex";
-import { NavLink } from "@fremtind/jokul/nav-link";
 import { TextInput } from "@fremtind/jokul/text-input";
 import { Title } from "@fremtind/jokul/typography";
 import { useRouter } from "next/navigation";
@@ -11,6 +10,7 @@ import { QuizGate } from "@/quiz/QuizGate";
 import { readPreviousTeamName, readTeamName, saveTeamName } from "@/quiz/storage";
 import { useCompletedRedirect } from "@/quiz/useCompletedRedirect";
 import { useQuiz } from "@/quiz/useQuiz";
+import { BackLink } from "@/ui/BackLink";
 
 // Lagnavnet er ikke et spørsmål i quizen, og teller ikke med i poengene eller
 // i `/quizer/<slug>/N`. Det vises først.
@@ -38,11 +38,7 @@ const TeamPageForm = () => {
 
     return (
         <>
-            <Flex className={styles.header}>
-                <NavLink back href="/">
-                    Forsiden
-                </NavLink>
-            </Flex>
+            <BackLink href="/">Forsiden</BackLink>
             <Flex as="form" direction="column" gap="m" className={styles.form} onSubmit={submit}>
                 <Title as="h1" size="l">
                     Hva heter laget ditt?
@@ -59,10 +55,7 @@ const TeamPageForm = () => {
                         setError(undefined);
                     }}
                 />
-                <ButtonGroup
-                    className={styles.actions}
-                    mainAction={{ type: "submit", children: "Fortsett" }}
-                />
+                <ButtonGroup bottom mainAction={{ type: "submit", children: "Fortsett" }} />
             </Flex>
         </>
     );

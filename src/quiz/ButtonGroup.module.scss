@@ -6,3 +6,13 @@
         align-items: flex-start;
     }
 }
+
+// På mobil skyves knappene nederst i en flex-kolonne, der tommelen når dem. Fra medium skjerm står
+// de rett under innholdet, ellers blir avstanden for stor.
+.bottom {
+    margin-top: auto;
+
+    @include jkl.from-medium-device {
+        margin-top: var(--jkl-spacing-s);
+    }
+}

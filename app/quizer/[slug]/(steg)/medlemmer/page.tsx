@@ -1,18 +1,18 @@
 "use client";
 import { ButtonGroup } from "@/quiz/ButtonGroup";
 import { Flex } from "@fremtind/jokul/flex";
-import { Button } from "@fremtind/jokul/button";
-import { NavLink } from "@fremtind/jokul/nav-link";
 import { TextInput } from "@fremtind/jokul/text-input";
 import { Title } from "@fremtind/jokul/typography";
 import { useRouter } from "next/navigation";
 import { type FormEventHandler, useEffect, useState } from "react";
-import { canPickContacts, pickContacts } from "@/contacts/picker";
+import { ContactPickButton } from "@/contacts/ContactPickButton";
+import { pickContacts } from "@/contacts/picker";
 import styles from "@/quiz/QuestionPage.module.scss";
 import { QuizGate } from "@/quiz/QuizGate";
 import { readMembers, readPreviousMembers, saveMembers } from "@/quiz/storage";
 import { useCompletedRedirect } from "@/quiz/useCompletedRedirect";
 import { useQuiz } from "@/quiz/useQuiz";
+import { BackLink } from "@/ui/BackLink";
 
 const MAX_MEMBERS = 4;
 
@@ -22,10 +22,8 @@ const MembersPageForm = () => {
     const { slug } = useQuiz();
     useCompletedRedirect(slug);
     const [members, setMembers] = useState<string[]>([""]);
-    const [canPick, setCanPick] = useState(false);
 
     useEffect(() => {
-        setCanPick(canPickContacts());
         const stored = readMembers(slug);
         const initial = (stored.length > 0 ? stored : readPreviousMembers()).slice(0, MAX_MEMBERS);
         setMembers(initial.length > 0 ? initial : [""]);
@@ -54,25 +52,12 @@ const MembersPageForm = () => {
 
     return (
         <>
-            <Flex className={styles.header}>
-                <NavLink back href={`/quizer/${slug}/lag/`}>
-                    Lagnavn
-                </NavLink>
-            </Flex>
+            <BackLink href={`/quizer/${slug}/lag/`}>Lagnavn</BackLink>
             <Flex as="form" direction="column" gap="m" className={styles.form} onSubmit={submit}>
                 <Title as="h1" size="l">
                     Hvem er med på laget?
                 </Title>
-                {canPick && (
-                    <Button
-                        type="button"
-                        variant="secondary"
-                        className={styles.pick}
-                        onClick={fromContacts}
-                    >
-                        Hent fra kontakter
-                    </Button>
-                )}
+                <ContactPickButton onPick={fromContacts} />
                 {members.map((member, index) => (
                     <TextInput
                         key={index}
@@ -84,7 +69,7 @@ const MembersPageForm = () => {
                     />
                 ))}
                 <ButtonGroup
-                    className={styles.actions}
+                    bottom
                     mainAction={{ type: "submit", children: "Start quizen" }}
                     secondaryAction={
                         members.length < MAX_MEMBERS
