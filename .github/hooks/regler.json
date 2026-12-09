@@ -1,0 +1,19 @@
+{
+    "version": 1,
+    "hooks": {
+        "sessionStart": [
+            {
+                "type": "command",
+                "bash": "node .github/hooks/session-start.mjs",
+                "timeoutSec": 10
+            }
+        ],
+        "preToolUse": [
+            {
+                "type": "command",
+                "bash": "node .github/hooks/jokul-forst.mjs",
+                "timeoutSec": 10
+            }
+        ]
+    }
+}
