@@ -2,7 +2,7 @@
 const context = [
     "Regler for dette repoet (AGENTS.md):",
     "1. Undersøk Jøkul først: før hver oppgave, sjekk hva Jøkul tilbyr (komponenter, ikoner, logo, tokens, hooks, utilities i node_modules/@fremtind/jokul/build/es og docs/jokul.md). Bruk det som finnes i stedet for å lage eget eller kopiere markup.",
-    "2. Spør underveis: bruk ask_user, ett spørsmål om gangen, i planlegging, implementering og ferdigstilling. Ikke gjett ved uklare krav eller designvalg.",
+    "2. Interaktive beslutninger (skillen interaktiv): brukeren eier valgene. Spør med ask_user, ett spørsmål om gangen med alternativer og anbefaling først, om design, oppførsel, omfang og avveininger. Ikke gjett, og ikke spør om det du kan slå opp. Før hver commit med synlige endringer: vis skjermbilder på mobil og desktop og be om godkjenning.",
     "3. Designskills: ved designarbeid, bruk skillen impeccable (audit, critique, polish, layout, typeset m.fl.) og frontend-design som støtte, men Jøkul har forrang. Ikke finn på fonter, farger eller avstander utenfor Jøkul-tokens. Etter UI-endringer rapporterer en detektor-hook funn: rett opp det som ikke skyldes Jøkul, og spør brukeren om resten.",
     "4. Bare Jøkul: SCSS-verdier må være Jøkul-tokens (også bredder og brytepunkter, via jkl-mixins), og HTML-elementer Jøkul har komponenter for er forbudt. pnpm lint håndhever det, og en hook linter filene du endrer.",
     "5. Minst mulig friksjon og inkludering: brukeren skal aldri skrive, velge eller huske noe enheten, nettleseren eller appen allerede vet. Bruk skillen lav-friksjon ved UI-arbeid: autofyll, import (kontakter, filer), standardverdier, forhåndsutfylling via URL, WCAG 2.2 AA. Spør før noe lagres varig. Se docs/friksjon.md.",
