@@ -1,4 +1,4 @@
-// Jøkul 6.1.0-next.7 har ingen "use client"-direktiver (se docs/jokul.md).
+// Jøkul 6.3.0 har ingen "use client"-direktiver (se docs/jokul.md).
 "use client";
 import { ToastProvider, useToast } from "@fremtind/jokul/toast";
 import { useEffect, useRef, useState } from "react";

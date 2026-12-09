@@ -12,6 +12,7 @@ En quiz om Norge og Sveriges popkultur og historie, som stiller ett spørsmål o
 | `/quizer/<slug>/resultat`  | Oppsummering, regnet ut fra de lagrede svarene. Viser valgfri statistikk                                          |
 | `/quiz/…`                  | Gamle URL-er. Omdirigerer til tilsvarende `/quizer/norge-sverige-1/…`                                             |
 | `/personvern`              | Personvernerklæring (hva som samles inn)                                                                          |
+| `/qr`                      | QR-generator: lenke eller tekst til PNG/SVG (kun i nettleseren)                                                   |
 
 ## Kom i gang
 

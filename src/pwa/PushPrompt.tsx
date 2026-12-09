@@ -1,4 +1,4 @@
-// Jøkul 6.1.0-next.7 har ingen "use client"-direktiver (se docs/jokul.md).
+// Jøkul 6.3.0 har ingen "use client"-direktiver (se docs/jokul.md).
 "use client";
 import { Button } from "@fremtind/jokul/button";
 import { Text } from "@fremtind/jokul/typography";

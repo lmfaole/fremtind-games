@@ -36,6 +36,7 @@ fremtind.games: statiske quizer (Next.js 16, `output: "export"`, React 19, Jøku
 | `scripts/build-sw.mjs`             | Genererer `out/sw.js` fra `sw.template.js` etter bygg (`postbuild`)                |
 | `src/brand.ts`                     | Temavalg i `localStorage`                                                          |
 | `app/page.tsx`                     | Forside: liste over quizer som `Card`, med heldekkende bakgrunn                    |
+| `app/qr/page.tsx`                  | QR-generator: lenke eller tekst til PNG/SVG, lages i nettleseren                   |
 | `app/quizer/[slug]/`               | Layout med `generateStaticParams`, quizens forside, `lag`, `medlemmer`, `resultat` |
 | `app/quizer/[slug]/(steg)/[step]/` | Server Component, genererer (slug, steg), videresender til `QuestionPage`          |
 | `app/quiz/…`                       | Gamle URL-er: tynne sider som omdirigerer til `/quizer/norge-sverige-1/…`          |

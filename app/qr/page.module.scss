@@ -1,0 +1,27 @@
+.page {
+    box-sizing: border-box;
+    max-width: 30rem;
+    margin: 0 auto;
+    padding: var(--jkl-spacing-l);
+}
+
+// Hvit bakgrunn og stille sone rundt koden gjør at den skannes selv i mørkt tema.
+.preview {
+    align-self: center;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 20rem;
+    padding: var(--jkl-spacing-m);
+    background-color: #fff;
+    border-radius: 0.5rem;
+}
+
+.preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.back {
+    color: inherit;
+}

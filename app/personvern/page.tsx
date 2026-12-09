@@ -1,4 +1,4 @@
-// Jøkul 6.1.0-next.7 har ingen "use client"-direktiver, så komponentene kan ikke
+// Jøkul 6.3.0 har ingen "use client"-direktiver, så komponentene kan ikke
 // rendres i en Server Component.
 "use client";
 import { Flex } from "@fremtind/jokul/flex";

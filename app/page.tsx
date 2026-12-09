@@ -1,4 +1,4 @@
-// Jøkul 6.1.0-next.7 har ingen "use client"-direktiver, så komponentene kan ikke
+// Jøkul 6.3.0 har ingen "use client"-direktiver, så komponentene kan ikke
 // rendres i en Server Component.
 "use client";
 import { Card, CardImage } from "@fremtind/jokul/card";
@@ -120,6 +120,10 @@ const Home = () => {
                     <Text size="s" subdued>
                         <a href="/personvern/" className={styles.link}>
                             Personvern
+                        </a>
+                        {" · "}
+                        <a href="/qr/" className={styles.link}>
+                            QR-generator
                         </a>
                     </Text>
                 </Flex>
